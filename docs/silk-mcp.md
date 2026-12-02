@@ -1,13 +1,13 @@
 # Silk and AI apps (MCP), for Osmus testers
 
 [Silk](../README.md#silk), a beta feature of Osmus for Revit 2024, can also take its requests from an AI app that
-supports the Model Context Protocol (MCP): the app builds the graph with Silk's tools, and you check it and approve it
-in the Silk pane, as with the prompt box. This works only for **Osmus testers**: Revit must be signed in with an Osmus
+supports the Model Context Protocol (MCP): the app reads the model and prepares changes with Silk's tools, and you
+check them and approve them in the Silk pane, as with the prompt box. This works only for **Osmus testers**: Revit must be signed in with an Osmus
 test account. Everyone else uses Silk's prompt box ([Using Silk](../README.md#using-silk)).
 
 ## Before you start
 
-- Osmus 2.1.0 or later, in Revit 2024.
+- Osmus 2.2.0 or later, in Revit 2024 (in 2.1.1 and 2.1.2 the Silk pane offers no *Approve*).
 - In *About* on the Osmus tab, **Enable beta features** is on, and Revit has been restarted since.
 - Revit is signed in with your Osmus test account (an Autodesk account ending in `@smdudin.net`) **before it finishes
   starting**: Silk checks the account when Revit starts. If you sign in later, restart Revit.
@@ -63,14 +63,18 @@ it:
 | Tool | What it does |
 |---|---|
 | `silk_model` | Describes the model open in Revit |
+| `silk_session`, `silk_find`, `silk_element` and the other context tools | Read where you are in Revit and what the model holds |
+| `silk_select`, `silk_open_view`, `silk_navigate`, `silk_isolate` | Act at once on what you see: select, open a view, zoom, isolate |
+| `silk_change` | Prepare direct edits of the model, which wait for you in the Silk pane |
+| `silk_draw` | Prepare filled and masking regions and detail lines in a view, which wait for you in the Silk pane |
 | `silk_catalog`, `silk_node` | Find the nodes Silk builds graphs with |
 | `silk_workflows` | List the graphs saved in your Silk library |
 | `silk_check` | Compile a graph and report what is wrong with it |
 | `silk_preview` | Dry-run a graph and show it in the Silk pane |
-| `silk_status` | Say what became of a preview: still waiting for you, applied, discarded, done or failed |
+| `silk_status` | Say what became of a change or a preview: still waiting for you, applied, discarded, done or failed |
 
-Your AI app cannot change the model: every change waits for you in the Silk pane, where you *Apply* it (one undo step)
-or *Discard* it. A graph that acts outside the model (writing a file, isolating elements in a view) runs only when you
+Your AI app cannot change the model: every change waits for you in the Silk pane, where you *Approve* it (one undo
+step) or *Discard* it. A graph that acts outside the model (writing a file, isolating elements in a view) runs only when you
 approve it.
 
 What Silk tells your AI app (the model summary, and the results of the graphs it previews, such as element names,
