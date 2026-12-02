@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: November 23, 2026*
+*Last updated: December 2, 2026*
 
 Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
 information Osmus handles and where it goes.
@@ -26,8 +26,11 @@ Osmus saves these files on your computer only:
   `%LocalAppData%\Osmus`.
 - **Silk**, once you use it: its settings and the graphs you save in `%AppData%\Osmus\Silk` (the API key you enter is
   kept there, encrypted for your Windows user), the graphs it previews, the records of its runs, its activity log (see
-  [Silk](#silk-beta-feature) below) and its pane's browser data in `%LocalAppData%\Osmus\Silk`, and the graphs you open
-  in Dynamo in `Documents\Silk`.
+  [Silk](#silk-beta-feature) below), the sessions of its prompt box (in `%LocalAppData%\Osmus\Silk\conversations`: each
+  request with its steps and answer, the changes it proposed, what you decided and your ratings, kept 90 days or the
+  newest 200 of a project; *Keep sessions on this computer* turns them off and *Clear sessions…* deletes them, in the
+  pane's settings) and its pane's browser data in `%LocalAppData%\Osmus\Silk`, and the graphs you open in Dynamo in
+  `Documents\Silk`.
 
 Uninstalling Osmus removes the add-in; you can delete these folders by hand.
 
@@ -54,28 +57,58 @@ Silk is off until you turn on *Enable beta features* in *About* (Revit 2024). It
 enter a language model service, with your own API key, in the pane's settings, and agree to send it what is listed
 below.
 
-Each request then goes to that service with a summary of the model open in Revit: the model's name, its levels and
-their elevations, how many elements of each category it has, and the names of its family types and parameters, with
-the titles and descriptions of the graphs saved in your Silk library. While the service works on the request, it asks
-Silk's tools to read the model, and what they read goes to it too: the names and IDs of elements, views and sheets,
-parameter values, what is selected, what a view shows, and warnings. Nothing else from the model is sent. Pictures of
-Revit's views go to the service only if you say in the settings that its model can see images and agree to send them.
-The service answers in words, or with changes, which Silk shows you before anything in the model changes.
+While the service works on your requests, Silk sends it:
+
+- your requests, the session's last six requests and answers (also when you reopen a session), a short account of
+  what happened since (the changes you applied, discarded or undid), and the reasons you give when you discard or
+  revise a change;
+- where you are in Revit: the names of the open models and families and where they are kept (file paths, a central
+  model's path, a cloud model's address), the active view, the selection, the units, Revit's version and language, and
+  the versions of Dynamo and Osmus, with Osmus's status;
+- a summary of the open model: its name, its levels and their elevations, how many elements of each category it has,
+  the names of its family types and parameters, and the titles, descriptions and default inputs of the graphs and
+  blocks saved in your Silk library;
+- what Silk's tools read: the names and IDs of elements, views, sheets and schedules; parameter values, Project
+  Information included (such as the client's name and the project's address); schedule cells, revisions, warnings and
+  the names of recent changes; grids, phases, design options, worksets and links;
+- where things are: the points, lines, bounding boxes and sizes of elements, views' crops and section boxes, what is on
+  screen and where a 3D view's camera is, where links are placed, and the shapes and coordinates Silk draws;
+- in a workshared model, the Revit user names of the people who own elements and worksets (a local copy's name often
+  holds yours);
+- what the changes and graphs it previews would do, which can include what a graph reads from a file, and the files
+  you name in a request.
+
+Pictures of Revit's views, and pictures you attach, go to the service only if you say in the settings that its model
+can see images and agree to send them. Your ratings and Silk's activity log stay on your computer, and so do your
+sessions: only what the first item above lists goes to the service, with your next request. The service answers in
+words, or with changes, which Silk shows you before anything in the model changes.
 
 The service is the one you chose, under your own account with it: it handles what you send under its own terms and
 privacy policy, and we receive none of it. You can withdraw your consent or forget the key in the pane's settings at
 any time, or turn beta features off.
 
 For Osmus testers only, Silk also lets AI apps on the same computer use it (through the Model Context Protocol), over
-a connection that only your Windows user can open; it is not available to other accounts.
+a connection that only your Windows user can open; it is not available to other accounts. Silk's tools answer these
+apps as they answer the prompt box's service, including the reasons you give when you discard or revise a change; the
+apps and their services handle it under their own terms.
 
 Silk keeps a log of its activity on your computer, in `%LocalAppData%\Osmus\Silk\logs`, to find and fix problems: your
 requests and Silk's steps (the tools called, what they read, in part, and what they changed or why they failed), the
-changes it proposed and whether you applied them, and which versions of Osmus, Revit, Windows and .NET they ran on,
-with a random ID of the installation. It holds no API key and writes your user folder as `%USERPROFILE%`. It never
-leaves your computer by itself: you can save it as a zip in the pane's settings and send it to us when you report a
-problem, and we then use it only to answer you and improve Osmus. You can turn it off or clear it in the pane's
-settings at any time; it keeps 180 days at most.
+changes it proposed and whether you applied them, your ratings of its answers with their reasons and notes, and which
+versions of Osmus, Revit, Windows and .NET they ran on, with a random ID of the installation. It holds no API key and
+writes your user folder as `%USERPROFILE%`. It never leaves your computer by itself: you can save it as a zip in the
+pane's settings and send it to us when you report a problem, and we then use it only to answer you and improve Osmus.
+You can turn it off or clear it in the pane's settings at any time (*Clear…* also removes the records of Silk's runs
+and the graphs it compiled for previews, except those a running Revit may still need, such as the graphs of the
+previews in its pane; never your sessions or your library); it keeps 180 days at most.
+
+Silk also keeps the sessions of its prompt box on your computer, in `%LocalAppData%\Osmus\Silk\conversations`, so that
+you can come back to them: each request with its steps and answer, the changes it proposed, what you decided, and your
+ratings, never pictures or your API key. The session files stay on your computer. When you continue a session, only
+its last six requests and answers, the short account of what happened since and the reasons you give when you discard
+or revise a change go to the service, with your next request. Silk keeps a session 90 days after it last changed, or
+the newest 200 of a project, and always the ones you pin. You can turn sessions off (*Keep sessions on this
+computer*) or delete them all (*Clear sessions…*) in the pane's settings at any time.
 
 ## Support requests
 

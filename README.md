@@ -54,6 +54,10 @@ A newer version installs over the previous one — no need to uninstall first, a
 versions itself (see [Updates](#updates)). Both installers are unsigned, so Windows SmartScreen may show
 *"Windows protected your PC"*: click **More info → Run anyway**.
 
+Install Osmus one way for each Revit version: Revit loads every copy it finds, so Osmus says when it is installed twice,
+from the Autodesk Marketplace and with an Osmus installer. Installing Osmus for you only replaces a copy installed from
+the Autodesk Marketplace.
+
 <details>
 <summary>Alternative: Autodesk bundle</summary>
 
@@ -211,19 +215,28 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    your API key for it. Any service that speaks the OpenAI chat API works; the default is DeepSeek
    (`https://api.deepseek.com`, `deepseek-chat`). The key is kept on your computer, encrypted for your Windows user.
    Agree to send your requests to the service (see the [privacy policy](PRIVACY.md) for what is sent).
-2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first).
+2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
+   box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
+   a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
 3. **Check, then approve** — before anything changes, Silk runs the change, undoes it and shows what it would change.
-   *Approve* applies it as one undo step; *Discard* drops it. A request that only reads the model is done after that
-   run. A graph that acts outside the model (it writes a file, or isolates elements in a view) is not run before you
-   approve it. When a request does not say what to change, Silk asks.
-4. **Viewer** — each step of a request opens what it read, as a table or a chart. The tries of one graph are versions
+   *Approve* applies it as one undo step; *Discard* drops it, and *Revise…* asks for another; with either you can say
+   why, and Silk's next request takes your reasons into account. A request that only reads the model is done after
+   that run. A graph that acts outside the model (it writes a file, or isolates elements in a view) is not run before
+   you approve it. When a request does not say what to change, Silk asks.
+4. **Drawing** — Silk draws filled and masking regions and detail lines from rectangles, circles, rings, ellipses,
+   polygons and paths, in plans, sections, elevations and drafting views, or in a new drafting view. It reuses a region
+   type or line style that looks as asked, or makes one named after its look. The pane shows the shapes before you
+   approve them. On sheets Silk draws lines only, as Revit does: draw regions in a drafting view and place it on the
+   sheet.
+5. **Viewer** — each step of a request opens what it read, as a table or a chart. The tries of one graph are versions
    in one tab, and *Run again* runs a graph again. Paths and commands in an answer have a *Copy* button. An answer
    with values for several items (counts, areas) shows them as a table whose *Copy* button pastes into Excel or Word,
    and Silk offers to create a schedule of them in Revit, which you approve like any change.
-5. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
+6. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
    and block has *Run*, and *Use in a request*, which starts a request that names it. Silk runs a graph it cannot read
-   node by node as it is, after you approve.
-6. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; it never leaves
+   node by node as it is, after you approve. Remove, retire and restore workflows and blocks in the pane, with *Undo*;
+   saving a workflow pins the versions of the blocks it uses.
+7. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; it never leaves
    your computer by itself. To report a problem, click *Save as zip…* in the pane's settings and attach the zip to
    your email or issue. *Clear…* deletes the log, and a setting turns it off (see the [privacy policy](PRIVACY.md)).
 
@@ -238,6 +251,7 @@ Requests to try:
 | `List the rooms whose area is above 20 square meters.` | `Draw three model lines 1000 apart along X, each 3000 long.` |
 | `Find the walls taller than 3 meters and list their IDs.` | `Give all doors the same Mark "X".` |
 | `What is the area of each room on Level 1?` | `Create a schedule of the doors, counted by type.` |
+| `Which filled region types does the model have?` | `Draw a light gray filled region, a 3 by 2 meter rectangle, in a new drafting view.` |
 
 In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors are in the model) or `رقّم الأبواب بالشكل D-1 و D-2 ... في باراميتر Mark.`
 (number the doors D-1, D-2, … in their Mark).
@@ -247,6 +261,23 @@ Silk does not get every request right yet: read what it would change before you 
 Osmus testers can also connect an AI app to Silk: see [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.2.0
+
+- **[Installation](#install)**: Osmus says when it is installed twice for a Revit version, from the Autodesk
+  Marketplace and with an Osmus installer: Revit loads both, so keep one. Installing Osmus for you only replaces a copy
+  installed from the Autodesk Marketplace.
+- **[Silk](#using-silk)** (beta, Revit 2024) draws in views: filled and masking regions and detail lines from
+  rectangles, circles, rings, ellipses, polygons and paths, in plans, sections, elevations and drafting views, or in a
+  new drafting view. The pane shows the shapes until you approve them, as one undo step.
+- Silk's prompt box keeps your requests in sessions, for each project, so you can pick a conversation up again and ask
+  follow-up questions. When you discard a change, or ask for another with *Revise…*, you can say why. The library can
+  remove, retire and restore workflows and blocks. Requests cost about 15% fewer tokens, *Stop* also cancels the steps
+  still waiting in Revit, and the sections Silk makes look to the left of their line, as the tool says.
+- Silk's pane offers *Approve* again: in 2.1.1 and 2.1.2 it offered none, so the changes Silk prepared could not be
+  applied.
+- The prompt box asks for your consent again, once: it now lists everything a request can send, as the
+  [privacy policy](PRIVACY.md) does.
 
 ## 2.1.2
 
@@ -374,6 +405,7 @@ Osmus testers can also connect an AI app to Silk: see [Silk and AI apps (MCP)](d
 
 | Release | Contributors |
 |---|---|
+| 2.2.0 | Sumer Alhussein |
 | 2.1.2 | Sumer Alhussein |
 | 2.1.1 | Sumer Alhussein |
 | 2.1.0 | Sumer Alhussein |
