@@ -223,7 +223,7 @@ Silk is a beta feature: it is still being tested, and it may change before it is
 
 1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
    Silk plan. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's settings, to
-   send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and to which AI service).
+   send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and where).
 2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
    box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
    a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
@@ -273,6 +273,13 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.3.1
+
+- **[Silk](#using-silk)** (beta, Revit 2024): the prompt box asks for your consent again, once. Your requests now go to
+  AI model services in China and Singapore; the consent and the [privacy policy](PRIVACY.md#silk-beta-feature) give
+  their countries, and osmus.app gives their names to anyone who asks.
+- Silk's settings show how much of the month's usage your plan has used as a percentage.
 
 ## 2.3.0
 
@@ -435,6 +442,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.3.1 | Sumer Alhussein |
 | 2.3.0 | Sumer Alhussein |
 | 2.2.0 | Sumer Alhussein |
 | 2.1.2 | Sumer Alhussein |

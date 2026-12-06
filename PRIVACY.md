@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 6, 2026 (Osmus 2.3.0)*
+*Last updated: December 6, 2026 (Osmus 2.3.1)*
 
 Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
 information Osmus handles, where it goes and why. osmus.app, where you sign in to use Silk, has its own
@@ -120,13 +120,11 @@ renews them with osmus.app while Revit runs. osmus.app's [privacy policy](https:
 osmus.app keeps of your account, your plan and this computer.
 
 The prompt box sends nothing until you agree, in the pane's settings, to send what is listed below. While your plan's
-model works on your requests, Silk sends it to osmus.app, which passes it to the plan's AI service and does not keep
-it:
-
-| Plans | AI service | Where |
-| --- | --- | --- |
-| Pro and Max | Anthropic | The United States |
-| The other plans, and every plan when its own model does not answer | DeepSeek | China |
+model works on your requests, Silk sends it to osmus.app, which passes it to the AI model service that answers for your
+plan and does not keep it. We choose these services and may change which one answers which plan, so this policy says
+where they are rather than who they are: the ones osmus.app uses are in China and Singapore. Write to support@osmus.app
+for their names; we give them to anyone who asks. Before we add a service in another country, we update this policy and
+the prompt box asks for your consent again.
 
 What Silk sends:
 
@@ -158,9 +156,10 @@ The model answers in words, or with changes, which Silk shows you before anythin
 on *Apply changes without approval* under the prompt box, Silk applies each change as soon as its dry run succeeds, as
 one step that Revit's *Undo* takes back; files to write and graphs that act outside the model still wait for you.
 
-Each AI service handles what it receives under its terms with osmus.app. Sending a request to them transfers it
-outside the European Union: to the United States for Anthropic and to China for DeepSeek. You can withdraw your
-consent or sign out of osmus.app in the pane's settings at any time, or turn beta features off.
+Each AI model service handles what it receives under its terms with osmus.app. Sending a request to them transfers it
+outside the European Union, to countries the European Commission has not found to protect personal data as the European
+Union does, so Silk sends it only with your consent. You can withdraw your consent or sign out of osmus.app in the
+pane's settings at any time, or turn beta features off.
 
 With the Max plan, and for Osmus testers, Silk also lets AI apps on the same computer use it (through the Model Context
 Protocol), over a connection that only your Windows user can open; it is not available to other accounts. Silk's
@@ -195,8 +194,7 @@ sessions…*) in the pane's settings at any time.
 | --- | --- | --- |
 | osmus.app (us), on Railway's servers | Analytics, and Silk's sign-in, license, requests and counts | The European Union (the Netherlands) |
 | Cloudflare | Delivers and protects osmus.app's traffic | Cloudflare's network, near you |
-| Anthropic | Silk's requests on the Pro and Max plans | The United States |
-| DeepSeek | Silk's requests on the other plans, and every plan's fallback | China |
+| AI model services | Silk's requests, for your plan | China and Singapore (their names on request) |
 | GitHub | Update checks and downloads | Under the GitHub Privacy Statement |
 
 ## How long we keep it
