@@ -1,24 +1,78 @@
 END USER LICENSE AGREEMENT (EULA) FOR OSMUS
-Copyright (c) 2026 Osmus / Sumer Alhussein. All rights reserved.
+Last updated: December 6, 2026 (Osmus 2.3.0)
+Copyright (c) 2025-2026 Sumer Alhussein. All rights reserved.
+
+This agreement is between you (the person, or the organization, that installs or uses Osmus) and Sumer Alhussein, who
+makes Osmus ("the developer"). By installing or using Osmus, you agree to it. If you do not agree, do not install or
+use Osmus.
 
 1. GRANT OF LICENSE
-The developer grants you a personal, non-exclusive, non-transferable license to download, install, and use this Autodesk Revit add-in ("Software") for both commercial and non-commercial design workflows, subject to the terms of this agreement.
+The developer grants you a non-exclusive, non-transferable license to install and use this Autodesk Revit add-in and
+the programs that come with it ("Software") for commercial and non-commercial work, subject to the terms of this
+agreement. An organization may let its staff use the Software under this agreement.
 
 2. RESTRICTIONS
 You may not:
-- Reverse engineer, decompile, disassemble, or derive source code from the compiled binaries.
+- Reverse engineer, decompile, disassemble, or derive source code from the compiled binaries, except where the law
+  allows it despite this restriction.
 - Modify, adapt, translate, or create derivative works of the Software.
 - Rent, lease, sell, sublicense, or redistribute the Software binaries without prior written consent.
 - Remove or obscure any proprietary notices, labels, or marks on the Software.
+- Get around the checks that limit paid features to the plans that include them, or share an osmus.app account or a
+  plan's seats beyond what the plan allows.
 
-3. FUTURE FEATURES AND MONETIZATION
-The developer reserves the right to introduce premium tiers, paid features, or subscription plans in future updates. Existing free functionalities may be updated, modified, or tiered at the developer's discretion.
+3. SILK, OSMUS.APP AND PAID FEATURES
+Silk is a beta feature: it may change, be limited or stop at any time. Silk needs an account on osmus.app with a plan
+that includes it. Accounts, plans, their prices, payments, renewals, cancellations and refunds are governed by the
+osmus.app Terms of Service (https://osmus.app/terms), which prevail over this agreement for them. The developer may
+introduce, change or end paid features and plans; free features may be updated, modified or moved to a plan.
 
-4. THIRD-PARTY TRADEMARKS
-Autodesk, Revit, and related marks are trademarks or registered trademarks of Autodesk, Inc. This Software is an independent add-in and is not affiliated with, endorsed by, or sponsored by Autodesk, Inc.
+4. AI OUTPUT AND YOUR MODELS
+Silk uses AI models, which can be wrong. Silk shows each change it proposes before applying it, unless you turn on
+"Apply changes without approval". You are responsible for reviewing what Silk proposes or applies, for checking your
+models, drawings and documents, and for keeping backups of them. Silk's answers are not professional advice, and they
+do not replace the checks your work requires. You keep all rights to your models and to what you ask Silk; you allow
+the developer to process them as needed to provide Silk and, as the Privacy Policy says, to improve Osmus.
 
-5. TERMINATION
-This agreement is effective until terminated. Your rights under this license will terminate automatically without notice if you fail to comply with any of its terms. Upon termination, you must cease all use and delete all copies of the Software.
+5. DATA AND PRIVACY
+Osmus shares analytics with osmus.app to improve Osmus, and Silk sends your requests through osmus.app to the AI
+service of your plan, as the Osmus Privacy Policy describes
+(https://github.com/sumer-alhussein/Osmus-download/blob/main/PRIVACY.md). Analytics are on by default, and you can turn
+them off at any time in Osmus's About dialog or in Silk's settings. If you install Osmus for other people, such as
+your organization's staff, you are responsible for telling them, or for turning analytics off for them with the policy
+the Privacy Policy describes.
 
-6. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
-The Software is provided "AS IS", without warranty of any kind, express or implied. In no event shall the author or copyright holders be liable for any damages (including, without limitation, damages for loss of business data, BIM model corruption, or project delays) arising out of the use or inability to use this Software.
+6. UPDATES
+When automatic updates are on (the default), Osmus checks for new versions, downloads them and installs them when Revit
+closes; you can turn automatic updates off in Osmus's About dialog. This agreement applies to updates, unless an update
+comes with its own.
+
+7. THIRD-PARTY SOFTWARE
+The Software includes open-source components under their own licenses, listed in THIRD-PARTY-NOTICES.txt, which ships
+with the Software and is published with it. Those licenses govern those components, and nothing in this agreement
+limits the rights they grant.
+
+8. THIRD-PARTY TRADEMARKS
+Autodesk, Revit, Dynamo, and related marks are trademarks or registered trademarks of Autodesk, Inc. This Software is
+an independent add-in and is not affiliated with, endorsed by, or sponsored by Autodesk, Inc. Other names and marks
+belong to their owners.
+
+9. TERMINATION
+This agreement is effective until terminated. Your rights under this license will terminate automatically without
+notice if you fail to comply with any of its terms. Upon termination, you must cease all use and delete all copies of
+the Software.
+
+10. DISCLAIMER OF WARRANTY & LIMITATION OF LIABILITY
+The Software is provided "AS IS", without warranty of any kind, express or implied. To the extent the law allows, in no
+event shall the developer be liable for any damages (including, without limitation, damages for loss of business data,
+BIM model corruption, or project delays) arising out of the use or inability to use the Software, including what Silk
+proposes or applies. Where the law does not allow this limitation, the developer's liability is limited to the amount
+you paid for the Software and for Silk in the 12 months before the claim. Nothing in this agreement limits rights that
+consumer law gives you and that cannot be waived.
+
+11. CHANGES
+The developer may update this agreement. Each version of the Software comes with the agreement in force when it was
+released; the date at the top shows this version.
+
+12. CONTACT
+Sumer Alhussein, support@osmus.app

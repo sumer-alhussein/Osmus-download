@@ -26,11 +26,12 @@ productivity tools for BIM managers, architects and engineers:
 - **Session helpers** — colour view tabs per document, switch the UI theme, and a *Warden* that double-checks risky commands.
 - **Exports Manager** — batch export sheets and views to **PDF, DWG and DWF/DWFx** with saved profiles and custom file naming rules,
   and an export monitor to follow every file, cancel, and retry the ones that failed.
-- **Silk** (beta, Revit 2024) — ask in plain words; Silk builds a Dynamo graph, shows what it would change, and changes
-  nothing until you approve.
+- **Silk** (beta, Revit 2024) — an assistant for Revit, in plain words, with a Silk plan on
+  [osmus.app](https://osmus.app): it reads the model, acts on what you see, and proposes changes that wait for your
+  approval.
 - **Automatic updates** — new versions are downloaded in the background and installed when Revit closes.
 
-Osmus is developed by Sumer Alhussein. Contact: **sumer.alhussein@gmail.com** · Follow Osmus on
+Osmus is developed by Sumer Alhussein. Contact: **support@osmus.app** · Follow Osmus on
 [LinkedIn](https://www.linkedin.com/company/osmus-tools/) for new releases.
 
 # Installation
@@ -95,6 +96,15 @@ From version 2.0.0, Osmus keeps itself up to date:
 The update uses the same kind of installation as yours (single-user MSI, all-users MSI or bundle), and every download
 is checked against the checksum published with the release. Versions before 2.0.0 cannot update themselves: install
 2.0.0 once from the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/latest).
+
+## Analytics
+
+From version 2.3.0, Osmus shares analytics with osmus.app to improve Osmus: the tools you use and how they end,
+errors, and what Silk adds to its activity log and sessions. File paths, project titles, user names, email addresses
+and keys are replaced by codes before anything leaves your computer, and pictures never do. Sharing is on by default,
+and a balloon tells you once, before anything is sent. Turn it off with **Share analytics** in *About* or in Silk's
+settings; *Delete uploaded data* deletes what your computer sent. A company can turn it off for its users with a
+policy. The [privacy policy](PRIVACY.md#analytics) says what is shared, and why.
 
 ## Uninstall
 Windows **Settings → Apps → Installed apps → Osmus → Uninstall**, with Revit closed. The add-in files are removed
@@ -205,16 +215,15 @@ The tools are grouped the way they appear in the ribbon.
 ## Silk
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (beta) | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 only. | Turn on *Enable beta features* in *About* and restart Revit, then click *Silk* to open its pane. See below. |
+| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (beta) | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 only. | Turn on *Enable beta features* in *About* and restart Revit, then click *Silk* to open its pane and sign in to osmus.app. See below. |
 
 ### Using Silk
 
 Silk is a beta feature: it is still being tested, and it may change before it is final.
 
-1. **Set up the prompt box** — in the pane's settings, enter the address and model of a language model service and
-   your API key for it. Any service that speaks the OpenAI chat API works; the default is DeepSeek
-   (`https://api.deepseek.com`, `deepseek-chat`). The key is kept on your computer, encrypted for your Windows user.
-   Agree to send your requests to the service (see the [privacy policy](PRIVACY.md) for what is sent).
+1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
+   Silk plan. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's settings, to
+   send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and to which AI service).
 2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
    box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
    a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
@@ -222,7 +231,8 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    *Approve* applies it as one undo step; *Discard* drops it, and *Revise…* asks for another; with either you can say
    why, and Silk's next request takes your reasons into account. A request that only reads the model is done after
    that run. A graph that acts outside the model (it writes a file, or isolates elements in a view) is not run before
-   you approve it. When a request does not say what to change, Silk asks.
+   you approve it. When a request does not say what to change, Silk asks. *Apply changes without approval*, under the
+   prompt box, applies each change as soon as its run succeeds, as one undo step; files still wait for you.
 4. **Drawing** — Silk draws filled and masking regions and detail lines from rectangles, circles, rings, ellipses,
    polygons and paths, in plans, sections, elevations and drafting views, or in a new drafting view. It reuses a region
    type or line style that looks as asked, or makes one named after its look. The pane shows the shapes before you
@@ -236,9 +246,10 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    and block has *Run*, and *Use in a request*, which starts a request that names it. Silk runs a graph it cannot read
    node by node as it is, after you approve. Remove, retire and restore workflows and blocks in the pane, with *Undo*;
    saving a workflow pins the versions of the blocks it uses.
-7. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; it never leaves
-   your computer by itself. To report a problem, click *Save as zip…* in the pane's settings and attach the zip to
-   your email or issue. *Clear…* deletes the log, and a setting turns it off (see the [privacy policy](PRIVACY.md)).
+7. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
+   [analytics](#analytics), what is added to it goes to osmus.app without paths or names. To report a problem, click
+   *Save as zip…* in the pane's settings and attach the zip to your email or issue. *Clear…* deletes the log, and a
+   setting turns it off (see the [privacy policy](PRIVACY.md)).
 
 Requests to try:
 
@@ -258,9 +269,28 @@ In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors ar
 
 Silk does not get every request right yet: read what it would change before you apply it.
 
-Osmus testers can also connect an AI app to Silk: see [Silk and AI apps (MCP)](docs/silk-mcp.md).
+With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from its settings: see
+[Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.3.0
+
+- **[Analytics](#analytics)**: Osmus shares analytics with osmus.app to improve Osmus: the tools you use, errors, and
+  what Silk adds to its activity log and sessions, with paths, project titles, names and keys replaced by codes. It is
+  on by default, a balloon tells you once, and *About* and Silk's settings turn it off.
+- **[Silk](#using-silk)** (beta, Revit 2024) runs on osmus.app: sign in in the pane with a Silk plan, and the prompt
+  box uses your plan's model, with no key of your own. On the Max plan, Silk's settings connect it to Claude, Claude
+  Code, Codex, Cursor or VS Code ([MCP](docs/silk-mcp.md)).
+- *Apply changes without approval* applies Silk's changes as they come, each one undo step. The activity reads as a
+  chat, the newest message at the bottom, and *Approve* stays in view in a narrow pane.
+- Silk draws more (drafts, patterns, offsets, snaps, sketches turned into regions), moves, rotates, mirrors and copies
+  what it drew, checks the model for geometry issues and hidden, unused or imported elements, and runs Osmus's tools as
+  changes you approve, exports and sheet lists included.
+- Tools: Re-center Rooms works on the selected rooms; Purge View Filters and Purge View Templates fixes; Create
+  Worksets is one undo step; Create/Update Sheets reads a list Excel holds open; tools say what they skipped, and why.
+- A new [privacy policy](PRIVACY.md), [license agreement](LICENSE.txt) and [third-party notices](THIRD-PARTY-NOTICES.txt).
+  The prompt box asks for your consent again, once: it now names the AI services your plan uses.
 
 ## 2.2.0
 
@@ -405,6 +435,7 @@ Osmus testers can also connect an AI app to Silk: see [Silk and AI apps (MCP)](d
 
 | Release | Contributors |
 |---|---|
+| 2.3.0 | Sumer Alhussein |
 | 2.2.0 | Sumer Alhussein |
 | 2.1.2 | Sumer Alhussein |
 | 2.1.1 | Sumer Alhussein |
@@ -422,9 +453,12 @@ Osmus started from the [geeWiz](https://github.com/aussieBIMguru/geeWiz) add-in 
 
 # License and support
 
-Osmus is provided under the [end user license agreement](LICENSE.txt). It collects no personal or project data; Silk,
-a beta feature, sends your requests to the language model service you choose, once you agree: see the
-[privacy policy](PRIVACY.md). It is an independent add-in and is not affiliated with or endorsed by Autodesk, Inc.
+Osmus is provided under the [end user license agreement](LICENSE.txt), and the
+[third-party notices](THIRD-PARTY-NOTICES.txt) list the open-source components it includes. Osmus shares
+[analytics](#analytics) with osmus.app to improve Osmus, which you can turn off; Silk, a beta feature, sends your
+requests through osmus.app to your plan's AI service, once you agree: see the [privacy policy](PRIVACY.md). Silk's
+plans are sold under the [osmus.app terms](https://osmus.app/terms). Osmus is an independent add-in and is not
+affiliated with or endorsed by Autodesk, Inc.
 
 Questions, bugs and ideas: [open an issue](https://github.com/sumer-alhussein/Osmus-download/issues) or write to
-**sumer.alhussein@gmail.com**.
+**support@osmus.app**.
