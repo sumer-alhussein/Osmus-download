@@ -53,8 +53,9 @@ never sell them and never use them for ads. Only we see them.
 **Legal basis**: our legitimate interest in improving Osmus (Article 6(1)(f) of the GDPR), with an easy way to object:
 turning sharing off.
 
-**Whose they are**: they are linked to the random ID of the installation (*About* shows it) and, while Silk is signed
-in to osmus.app, to your osmus.app account.
+**Whose they are**: they are linked to the random ID of the installation (*About* shows it), which names no one. When
+the installation sends them while Silk is signed in to osmus.app, that installation and everything it sent are linked
+to your osmus.app account, and they stay linked after you sign out.
 
 **Turning it off**: turn off *Share analytics* in Osmus's *About* dialog or in Silk's settings. Osmus stops sharing at
 once and drops what was waiting to be sent; when you turn it on again, only what happens from then on is sent. A
