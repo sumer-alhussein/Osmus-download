@@ -49,11 +49,11 @@ Osmus is developed by Sumer Alhussein. Contact: **support@osmus.app** · Follow 
    | `Osmus-<version>-MultiUser.msi` | Every user of the computer — needs administrator rights | `C:\ProgramData\Autodesk\Revit\Addins\<year>`, and `C:\Program Files\Autodesk\Revit\Addins\2027` for Revit 2027 |
 
 2. **Close Revit**, run the installer and tick the Revit versions you use. It takes a few seconds.
-3. Start Revit: the **Osmus** tab appears in the ribbon. If Revit asks whether to load the add-in, choose *Always Load*.
+3. Start Revit: the **Osmus** tab appears in the ribbon.
 
+Windows and Revit may warn you the first time: see [If Windows or Revit warns you](#if-windows-or-revit-warns-you).
 A newer version installs over the previous one — no need to uninstall first, and from 2.0.0 on Osmus installs new
-versions itself (see [Updates](#updates)). Both installers are unsigned, so Windows SmartScreen may show
-*"Windows protected your PC"*: click **More info → Run anyway**.
+versions itself (see [Updates](#updates)).
 
 Install Osmus one way for each Revit version: Revit loads every copy it finds, so Osmus says when it is installed twice,
 from the Autodesk Marketplace and with an Osmus installer. Installing Osmus for you only replaces a copy installed from
@@ -81,6 +81,24 @@ msiexec /i Osmus-2.0.0-MultiUser.msi /qn
 Installs every Revit version silently (log with `/l*v osmus-install.log`). Users who are not administrators are
 told about new versions in *About* but never get the Windows prompt: deploy updates the same way.
 </details>
+
+### If Windows or Revit warns you
+
+Osmus is not digitally signed yet, so Windows and Revit cannot show who published it, and warn you the first time:
+
+- **Windows** shows *"Windows protected your PC"* when you open the installer: click **More info → Run anyway**. The
+  all-users installer also asks an administrator to confirm, with the publisher shown as *Unknown*.
+- **Revit** shows *Security - Unsigned Add-In* when it starts: choose **Always Load**, and Revit remembers your choice.
+
+To make sure a file is the one published here, compare its checksum. GitHub shows each file's checksum next to it on
+the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/latest) (`sha256:…`). In PowerShell,
+in the folder of your download, this prints your file's checksum in the same form (use your file's name):
+
+```powershell
+'sha256:' + (Get-FileHash .\Osmus-2.4.0-MultiUser.msi).Hash.ToLower()
+```
+
+The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
 
 ## Updates
 
