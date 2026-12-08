@@ -238,15 +238,21 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    type or line style that looks as asked, or makes one named after its look. The pane shows the shapes before you
    approve them. On sheets Silk draws lines only, as Revit does: draw regions in a drafting view and place it on the
    sheet.
-5. **Viewer** — each step of a request opens what it read, as a table or a chart. The tries of one graph are versions
-   in one tab, and *Run again* runs a graph again. Paths and commands in an answer have a *Copy* button. An answer
-   with values for several items (counts, areas) shows them as a table whose *Copy* button pastes into Excel or Word,
-   and Silk offers to create a schedule of them in Revit, which you approve like any change.
-6. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
+5. **Annotating** — Silk dimensions, tags, notes, keynotes and details plans, sections, elevations and details as your
+   project does: it reads how your views are annotated (text and tag types, dimension rows, where labels stand), places
+   one item at a time, looks at it and fixes it, then proposes the whole drawing as one change. It checks a view's
+   annotation (labels that overlap, strings that cross, notes whose words differ from what they point at) and fixes
+   what it finds, makes presentation drawings in a copy of a view, and lays out and dresses sheets.
+6. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
+   it or the activity more room. The tries of one graph are versions in one tab, and *Run again* runs a graph again.
+   Paths and commands in an answer have a *Copy* button. An answer with values for several items (counts, areas) shows
+   them as a table whose *Copy* button pastes into Excel or Word, and Silk offers to create a schedule of them in
+   Revit, which you approve like any change.
+7. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
    and block has *Run*, and *Use in a request*, which starts a request that names it. Silk runs a graph it cannot read
    node by node as it is, after you approve. Remove, retire and restore workflows and blocks in the pane, with *Undo*;
    saving a workflow pins the versions of the blocks it uses.
-7. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
+8. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
    [analytics](#analytics), what is added to it goes to osmus.app without paths or names. To report a problem, click
    *Save as zip…* in the pane's settings and attach the zip to your email or issue. *Clear…* deletes the log, and a
    setting turns it off (see the [privacy policy](PRIVACY.md)).
@@ -263,6 +269,7 @@ Requests to try:
 | `Find the walls taller than 3 meters and list their IDs.` | `Give all doors the same Mark "X".` |
 | `What is the area of each room on Level 1?` | `Create a schedule of the doors, counted by type.` |
 | `Which filled region types does the model have?` | `Draw a light gray filled region, a 3 by 2 meter rectangle, in a new drafting view.` |
+| `Check the annotation of this view.` | `Prepare this plan for construction at 1:50.` |
 
 In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors are in the model) or `رقّم الأبواب بالشكل D-1 و D-2 ... في باراميتر Mark.`
 (number the doors D-1, D-2, … in their Mark).
@@ -273,6 +280,24 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.4.0
+
+- **[Silk](#using-silk)** (beta, Revit 2024) annotates views as your project does. It reads how your project annotates
+  (text sizes, dimension rows, tag and note types, where labels stand), then dimensions, tags, notes, keynotes and
+  details plans, sections, elevations and details one item at a time: it places each, looks at it and fixes it, and
+  proposes the whole drawing as one change you approve. Ask for a whole drawing too: `Prepare this plan for
+  construction at 1:50.`
+- Silk checks a view's annotation (labels that overlap, strings that cross, tags of nothing, text too small to print,
+  notes whose words differ from what they point at) and fixes what it finds in one change. When you ask, it flags the
+  walls a plan draws inside out, with a box and a note.
+- Silk makes presentation drawings in a copy of the view, so the views you work in stay as they were: rooms named large
+  and colored by a parameter with a legend, shadows, and trees, people and cars at their real size. It lays out a
+  sheet's views and dresses the sheet with view titles, a scale bar and a north arrow.
+- Drag the bar between Silk's activity and its viewer to give either one more room; the pane remembers where you leave
+  it.
+- The prompt box asks for your consent again, once: Silk's tools now also send the annotation in views, your project's
+  keynotes and the layers of walls, floors and roofs, as the [privacy policy](PRIVACY.md#silk-beta-feature) says.
 
 ## 2.3.1
 
@@ -442,6 +467,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.4.0 | Sumer Alhussein |
 | 2.3.1 | Sumer Alhussein |
 | 2.3.0 | Sumer Alhussein |
 | 2.2.0 | Sumer Alhussein |
