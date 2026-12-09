@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 8, 2026 (Osmus 2.4.0)*
+*Last updated: December 9, 2026 (Osmus 2.5.0)*
 
 Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
 information Osmus handles, where it goes and why. osmus.app, where you sign in to use Silk, has its own
@@ -141,7 +141,9 @@ What Silk sends:
   Information included (such as the client's name and the project's address); schedule cells, revisions, warnings and
   the names of recent changes; grids, phases, design options, worksets and links; the annotation in views (the words of
   notes, and what tags, dimensions and spot levels show), the project's keynotes (their keys and texts, from its
-  keynote file), and the layers of walls, floors and roofs with their materials and thicknesses;
+  keynote file), the layers of walls, floors and roofs with their materials and thicknesses, and how views show the
+  model (their visibility and graphics, filters and their rules, view templates, display and lighting, view ranges and
+  far clips);
 - where things are: the points, lines, bounding boxes and sizes of elements, views' crops and section boxes, what is on
   screen and where a 3D view's camera is, where links are placed, and the shapes and coordinates Silk draws;
 - in a workshared model, the Revit user names of the people who own elements and worksets (a local copy's name often

@@ -76,6 +76,8 @@ it:
 | `silk_select`, `silk_open_view`, `silk_navigate`, `silk_isolate` | Act at once on what you see: select, open a view, zoom, isolate |
 | `silk_change` | Prepare direct edits of the model, which wait for you in the Silk pane |
 | `silk_draw` | Prepare filled and masking regions and detail lines in a view, which wait for you in the Silk pane |
+| `silk_annotate`, `silk_note`, `silk_present` | Prepare dimensions, tags, notes and keynotes, presentation drawings and sheets, which wait for you in the Silk pane |
+| `silk_style`, `silk_camera` | Prepare view styles and templates, and cameras, which wait for you in the Silk pane |
 | `silk_catalog`, `silk_node` | Find the nodes Silk builds graphs with |
 | `silk_workflows` | List the graphs saved in your Silk library |
 | `silk_check` | Compile a graph and report what is wrong with it |

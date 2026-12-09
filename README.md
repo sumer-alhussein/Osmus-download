@@ -95,7 +95,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.4.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.5.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -261,16 +261,23 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    one item at a time, looks at it and fixes it, then proposes the whole drawing as one change. It checks a view's
    annotation (labels that overlap, strings that cross, notes whose words differ from what they point at) and fixes
    what it finds, makes presentation drawings in a copy of a view, and lays out and dresses sheets.
-6. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
+6. **Views and cameras** — ask for a side of the building in a 3D view ("the left elevation", "from the southwest")
+   and Silk frames it there in one step. It copies a view's state to other views, all of it or some parts (the camera,
+   crop, view range, Visibility/Graphics, filters, display, template), makes and changes view templates, and changes
+   how a view looks from a prompt: categories hidden, colored or halftone, filters, shadows and the sun, profile lines,
+   a sky, sketchy lines, colors by a parameter. It checks the result against rules of taste and suggests fixes. It
+   makes cameras and axonometric views from words ("the lobby from its door", "a bird's-eye view from the northwest,
+   30° down"), at eye height with your project's lens and template, and says why something does not show in a view.
+7. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
    it or the activity more room. The tries of one graph are versions in one tab, and *Run again* runs a graph again.
    Paths and commands in an answer have a *Copy* button. An answer with values for several items (counts, areas) shows
    them as a table whose *Copy* button pastes into Excel or Word, and Silk offers to create a schedule of them in
    Revit, which you approve like any change.
-7. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
+8. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
    and block has *Run*, and *Use in a request*, which starts a request that names it. Silk runs a graph it cannot read
    node by node as it is, after you approve. Remove, retire and restore workflows and blocks in the pane, with *Undo*;
    saving a workflow pins the versions of the blocks it uses.
-8. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
+9. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
    [analytics](#analytics), what is added to it goes to osmus.app without paths or names. To report a problem, click
    *Save as zip…* in the pane's settings and attach the zip to your email or issue. *Clear…* deletes the log, and a
    setting turns it off (see the [privacy policy](PRIVACY.md)).
@@ -288,6 +295,8 @@ Requests to try:
 | `What is the area of each room on Level 1?` | `Create a schedule of the doors, counted by type.` |
 | `Which filled region types does the model have?` | `Draw a light gray filled region, a 3 by 2 meter rectangle, in a new drafting view.` |
 | `Check the annotation of this view.` | `Prepare this plan for construction at 1:50.` |
+| `Show me the building from the southwest.` | `Make the furniture halftone in the Level 3 plans.` |
+| `Why do the doors not show in this view?` | `Make a camera of the lobby from its door.` |
 
 In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors are in the model) or `رقّم الأبواب بالشكل D-1 و D-2 ... في باراميتر Mark.`
 (number the doors D-1, D-2, … in their Mark).
@@ -298,6 +307,29 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.5.0
+
+- **[Silk](#using-silk)** (beta, Revit 2024) works with views. Ask for a side of the building ("the left elevation",
+  "from the southwest", "from above") and it frames the building there in one step; elements far from the model, such
+  as an import placed kilometers away, no longer spoil the framing, and Silk names them.
+- Silk copies a view's state to other views, all of it or some parts (a 3D view's camera and section box, the crop, a
+  plan's view range, Visibility/Graphics, filters, the display, the template). It makes and changes view templates, and
+  where a template controls what you change, it changes a copy, so the template's other views stay as they are.
+- Change Visibility/Graphics and how a view looks from a prompt: hide, color or halftone categories, add filters
+  ("exterior walls"), set shadows, the sun, profile lines, a sky, sketchy lines or depth cueing, and color elements by a
+  parameter's values in soft palettes. Silk checks the result (tints for areas, lines darker than their fills, the sun
+  over a shoulder) and offers fixes.
+- Make cameras from words, inside or out ("the lobby from its door", "a bird's-eye view from the northwest, 30°
+  down", "an axonometric from the southeast"), at eye height with your project's lens, shape and template, and adjust
+  them. Each comes with what could be better, such as a section box that hides the foundations.
+- Ask Silk why something does not show in a view: it names the cause (hidden, a filter, the phase, the view range, the
+  crop…) and offers the change that shows it.
+- In the prompt box, a change Silk proposes now ends with its checks and suggestions, so you can ask for them once you
+  approve.
+- The prompt box asks for your consent again, once: Silk's tools now also send how views show the model (their
+  visibility and graphics, filters, view templates and display), as the [privacy policy](PRIVACY.md#silk-beta-feature)
+  says.
 
 ## 2.4.0
 
@@ -485,6 +517,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.5.0 | Sumer Alhussein |
 | 2.4.0 | Sumer Alhussein |
 | 2.3.1 | Sumer Alhussein |
 | 2.3.0 | Sumer Alhussein |
