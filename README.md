@@ -95,7 +95,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.5.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.6.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -268,16 +268,32 @@ Silk is a beta feature: it is still being tested, and it may change before it is
    a sky, sketchy lines, colors by a parameter. It checks the result against rules of taste and suggests fixes. It
    makes cameras and axonometric views from words ("the lobby from its door", "a bird's-eye view from the northwest,
    30° down"), at eye height with your project's lens and template, and says why something does not show in a view.
-7. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
+7. **Numbering, patterns and schedules** — Silk renumbers anything in one request (doors clockwise from the entrance,
+   rooms per level, sheets, grids), in your format (D-101, 101A, 201-05), and refuses a number another element holds.
+   It places copies in a line, a grid, a circle or along a path (chairs around a table, a tree every 8 m), lines up and
+   spaces elements, and randomizes values, types, colors and offsets in exact shares, with a seed that gives the same
+   mix again. It makes and changes schedules of any kind, with their fields, filters, sorting, grouping and totals, and
+   places them on sheets.
+8. **Building** — Silk reads the building as an architect does (walls by role and type, the rooms on each side,
+   openings, curtain walls, floors and roofs) and checks the walls with a fix for each finding. It builds walls, doors
+   and windows, curtain walls, floors, ceilings and roofs from a prompt, with your project's usual types, and traces a
+   plan picture or PDF you place in a floor plan into walls and openings ready to build.
+9. **Timers** — ask Silk to run a saved workflow, its own steps (an export to PDF, a check) or a request later or on a
+   schedule (every day, weekday, week or few hours). A timer is approved like any change and runs while Revit has the
+   project open; a change it makes to the model still waits for your approval. The pane's *Timers* tab lists, pauses,
+   runs and removes them.
+10. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
    it or the activity more room. The tries of one graph are versions in one tab, and *Run again* runs a graph again.
    Paths and commands in an answer have a *Copy* button. An answer with values for several items (counts, areas) shows
    them as a table whose *Copy* button pastes into Excel or Word, and Silk offers to create a schedule of them in
    Revit, which you approve like any change.
-8. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`). Every workflow
-   and block has *Run*, and *Use in a request*, which starts a request that names it. Silk runs a graph it cannot read
-   node by node as it is, after you approve. Remove, retire and restore workflows and blocks in the pane, with *Undo*;
-   saving a workflow pins the versions of the blocks it uses.
-9. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
+11. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`) with their Player
+   inputs. Every workflow and block has *Run*, which asks for its inputs as Dynamo Player does (text, numbers, sliders,
+   files and folders, dropdowns of the model's levels, categories, types or views, and Revit's selection), and *Use in
+   a request*, which starts a request that names it. *Inputs…* turns a saved item's fixed values into inputs. Silk runs
+   a graph it cannot read node by node as it is, after you approve. Remove, retire and restore workflows and blocks in
+   the pane, with *Undo*; saving a workflow pins the versions of the blocks it uses.
+12. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
    [analytics](#analytics), what is added to it goes to osmus.app without paths or names. To report a problem, click
    *Save as zip…* in the pane's settings and attach the zip to your email or issue. *Clear…* deletes the log, and a
    setting turns it off (see the [privacy policy](PRIVACY.md)).
@@ -297,6 +313,10 @@ Requests to try:
 | `Check the annotation of this view.` | `Prepare this plan for construction at 1:50.` |
 | `Show me the building from the southwest.` | `Make the furniture halftone in the Level 3 plans.` |
 | `Why do the doors not show in this view?` | `Make a camera of the lobby from its door.` |
+| `Check the walls on Level 1.` | `Renumber the doors on Level 1 clockwise from the main entrance, D-101, D-102, ...` |
+| `Describe the exterior walls of Level 1 and their layers.` | `Put 8 chairs around the table, facing it.` |
+| `Which timers does this project have?` | `Make a door schedule with Mark, Type, Width and Height, with a count per type, and put it on A601.` |
+| | `Every weekday at 17:00, export A601 to PDF.` |
 
 In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors are in the model) or `رقّم الأبواب بالشكل D-1 و D-2 ... في باراميتر Mark.`
 (number the doors D-1, D-2, … in their Mark).
@@ -307,6 +327,31 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.6.0
+
+- **[Silk](#using-silk)** (beta, Revit 2024) renumbers anything in one request, in any order and format: doors
+  clockwise from the entrance, rooms per level, sheets, details on a sheet, grids, window marks with their gaps closed.
+  Numbers swap safely within the set, and a number held by another element is refused with ways to fix it.
+- Arrange elements in patterns (a line, a grid, a circle or arc, along a path, filling a room) or move existing ones
+  into place, line them up and space them evenly; doors and windows slide along their walls only.
+- Randomize parameters, types, colors, offsets and turns, in exact shares or from a range, with neighbors kept apart if
+  you like; the same seed gives the same result.
+- Make and change schedules of any kind (key schedules, material takeoffs, sheet and view lists) with their fields,
+  filters, sorting, grouping and totals, fill values through them, and place them on sheets, whole or split.
+- Timers: run a saved workflow, Silk's own steps or a request later or on a schedule while Revit has the project open.
+  Files are written on their own; a change to the model waits for your approval, with a balloon in Revit. The pane's
+  new *Timers* tab lists them with their next and last runs.
+- A graph's inputs work as in Dynamo Player: text, numbers, sliders, files and folders with *Browse…*, dropdowns of the
+  model's levels, categories, types or views, and Revit's selection. Imported `.dyn` files keep their Player inputs,
+  *Inputs…* turns a saved item's fixed values into inputs, and a graph that fails is no longer kept.
+- Silk reads the building as an architect does and checks its walls (walls that stop short, overlap, face the wrong
+  way, miss the slab, or crowd their doors and windows), each finding with its fix.
+- Build walls, doors and windows, curtain walls, floors, ceilings and roofs (flat, shed, gable and hip) from a prompt,
+  with your project's usual types, or trace them from a plan picture or PDF placed in a floor plan.
+- The prompt box asks for your consent again, once: Silk now also sends your timers, the words of a timer that asks the
+  prompt box, and the walls and openings it traces from a picture or PDF, as the
+  [privacy policy](PRIVACY.md#silk-beta-feature) says.
 
 ## 2.5.0
 
@@ -517,6 +562,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.6.0 | Sumer Alhussein |
 | 2.5.0 | Sumer Alhussein |
 | 2.4.0 | Sumer Alhussein |
 | 2.3.1 | Sumer Alhussein |

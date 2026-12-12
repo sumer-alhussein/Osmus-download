@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 9, 2026 (Osmus 2.5.0)*
+*Last updated: December 12, 2026 (Osmus 2.6.0)*
 
 Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
 information Osmus handles, where it goes and why. osmus.app, where you sign in to use Silk, has its own
@@ -88,8 +88,9 @@ Osmus saves these files on your computer:
   runs, its activity log (see [Silk](#silk-beta-feature) below), the sessions of its prompt box (in
   `%LocalAppData%\Osmus\Silk\conversations`: each request with its steps and answer, the changes it proposed, what you
   decided and your ratings, kept 90 days or the newest 200 of a project; *Keep sessions on this computer* turns them
-  off and *Clear sessions…* deletes them, in the pane's settings) and its pane's browser data in
-  `%LocalAppData%\Osmus\Silk`, and the graphs you open in Dynamo in `Documents\Silk`.
+  off and *Clear sessions…* deletes them, in the pane's settings), its timers (their names, what they run and when,
+  with their last runs, in `timers.json`, kept until you remove them in the pane's *Timers* tab) and its pane's browser
+  data in `%LocalAppData%\Osmus\Silk`, and the graphs you open in Dynamo in `Documents\Silk`.
 
 Uninstalling Osmus removes the add-in; you can delete these folders by hand.
 
@@ -143,13 +144,17 @@ What Silk sends:
   notes, and what tags, dimensions and spot levels show), the project's keynotes (their keys and texts, from its
   keynote file), the layers of walls, floors and roofs with their materials and thicknesses, and how views show the
   model (their visibility and graphics, filters and their rules, view templates, display and lighting, view ranges and
-  far clips);
+  far clips); and your timers: their names, what they run (a workflow, Silk's steps or your words) and when;
 - where things are: the points, lines, bounding boxes and sizes of elements, views' crops and section boxes, what is on
-  screen and where a 3D view's camera is, where links are placed, and the shapes and coordinates Silk draws;
+  screen and where a 3D view's camera is, where links are placed, the shapes and coordinates Silk draws, and the walls
+  and openings it traces from a picture or PDF placed in a plan;
 - in a workshared model, the Revit user names of the people who own elements and worksets (a local copy's name often
   holds yours);
 - what the changes and graphs it previews would do, which can include what a graph reads from a file, and the files
-  you name in a request.
+  you name in a request;
+- the words of a timer you set to ask the prompt box: each run sends them as a request of its own, in a session of its
+  own, at the time you set, with what the items above list for a request; it counts against your plan as any request
+  does. Timers that run Silk's own steps or saved workflows send nothing to the AI model service.
 
 Pictures of Revit's views, and pictures you attach, go only when your plan's model can see images and you turn on the
 picture switch in the settings. osmus.app keeps the figures of each model call (the model, its tokens, cost and time)
@@ -207,7 +212,7 @@ sessions…*) in the pane's settings at any time.
 - Silk's requests: osmus.app does not keep them, only the figures of each model call, while your account exists (see
   osmus.app's privacy policy). The AI services keep them as their terms with osmus.app say.
 - On your computer: Osmus's logs 30 days, Silk's activity log 180 days at most, Silk's sessions 90 days or the newest
-  200 of a project, and analytics until they are sent.
+  200 of a project, Silk's timers until you remove them, and analytics until they are sent.
 
 ## Your rights
 

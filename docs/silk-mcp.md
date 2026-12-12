@@ -78,6 +78,10 @@ it:
 | `silk_draw` | Prepare filled and masking regions and detail lines in a view, which wait for you in the Silk pane |
 | `silk_annotate`, `silk_note`, `silk_present` | Prepare dimensions, tags, notes and keynotes, presentation drawings and sheets, which wait for you in the Silk pane |
 | `silk_style`, `silk_camera` | Prepare view styles and templates, and cameras, which wait for you in the Silk pane |
+| `silk_pattern`, `silk_table` | Prepare renumbering, elements arranged in patterns or randomized, and schedules of any kind, which wait for you in the Silk pane |
+| `silk_building` | Read the building as an architect does (walls by role and type, openings, curtain walls, floors and roofs) and check its walls |
+| `silk_build` | Prepare walls, doors and windows, curtain walls, floors, ceilings and roofs, also traced from a placed plan picture or PDF, which wait for you in the Silk pane |
+| `silk_timer` | Prepare timers that run a saved workflow, Silk's steps or a request later or on a schedule, which wait for you in the Silk pane |
 | `silk_catalog`, `silk_node` | Find the nodes Silk builds graphs with |
 | `silk_workflows` | List the graphs saved in your Silk library |
 | `silk_check` | Compile a graph and report what is wrong with it |
