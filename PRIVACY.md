@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 12, 2026 (Osmus 2.6.0)*
+*Last updated: December 12, 2026 (Osmus 2.7.0)*
 
 Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
 information Osmus handles, where it goes and why. osmus.app, where you sign in to use Silk, has its own
@@ -114,7 +114,7 @@ Osmus from the Autodesk App Store, Autodesk handles that download under its own 
 
 ## Silk (beta feature)
 
-Silk is off until you turn on *Enable beta features* in *About* (Revit 2024), and works once you sign in to osmus.app
+Silk is off until you turn on *Enable beta features* in *About* (Revit 2024 to 2027), and works once you sign in to osmus.app
 in its pane with an account that has a Silk plan. Signing in opens osmus.app's page in your browser, where you approve
 a code; this computer then keeps its sign-in and a license from osmus.app, encrypted for your Windows user, and Silk
 renews them with osmus.app while Revit runs. osmus.app's [privacy policy](https://osmus.app/privacy) says what

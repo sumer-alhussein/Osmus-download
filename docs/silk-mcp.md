@@ -1,13 +1,13 @@
 # Silk and AI apps (MCP)
 
-[Silk](../README.md#silk), a beta feature of Osmus for Revit 2024, can also take its requests from an AI app that
+[Silk](../README.md#silk), a beta feature of Osmus for Revit 2024 to 2027, can also take its requests from an AI app that
 supports the Model Context Protocol (MCP): the app reads the model and prepares changes with Silk's tools, and you
 check them and approve them in the Silk pane, as with the prompt box. This comes with osmus.app's **Max plan** (and
 works for Osmus testers); on the other plans, use Silk's prompt box ([Using Silk](../README.md#using-silk)).
 
 ## Before you start
 
-- Osmus 2.3.0 or later, in Revit 2024.
+- Osmus 2.3.0 or later in Revit 2024, or Osmus 2.7.0 or later in Revit 2025, 2026 or 2027.
 - In *About* on the Osmus tab, **Enable beta features** is on, and Revit has been restarted since.
 - Silk is signed in to osmus.app (*Sign in*, at the top of the Silk pane) with an account on the Max plan. Osmus
   testers can instead have Revit signed in with their Osmus test account (an Autodesk account ending in
@@ -105,7 +105,7 @@ Silk's server talks to the Revit that started last. To choose another one, add i
 
 | Your AI app reports | What to do |
 |---|---|
-| *No Revit with Osmus Silk is running* | Start Revit 2024 with beta features on and open a project. |
+| *No Revit with Osmus Silk is running* | Start Revit (2024 to 2027) with beta features on and open a project. |
 | *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane with an account on the Max plan (testers: sign Revit in with your test account, then restart Revit). |
 | *Revit did not answer within 5 minutes* | Revit is busy, or waiting in a dialog: answer the dialog, then ask again. |
 

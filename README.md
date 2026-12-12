@@ -26,7 +26,7 @@ productivity tools for BIM managers, architects and engineers:
 - **Session helpers** — colour view tabs per document, switch the UI theme, and a *Warden* that double-checks risky commands.
 - **Exports Manager** — batch export sheets and views to **PDF, DWG and DWF/DWFx** with saved profiles and custom file naming rules,
   and an export monitor to follow every file, cancel, and retry the ones that failed.
-- **Silk** (beta, Revit 2024) — an assistant for Revit, in plain words, with a Silk plan on
+- **Silk** (beta, Revit 2024 to 2027) — an assistant for Revit, in plain words, with a Silk plan on
   [osmus.app](https://osmus.app): it reads the model, acts on what you see, and proposes changes that wait for your
   approval.
 - **Automatic updates** — new versions are downloaded in the background and installed when Revit closes.
@@ -95,7 +95,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.6.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.7.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -233,7 +233,7 @@ The tools are grouped the way they appear in the ribbon.
 ## Silk
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (beta) | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 only. | Turn on *Enable beta features* in *About* and restart Revit, then click *Silk* to open its pane and sign in to osmus.app. See below. |
+| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (beta) | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 to 2027. | Turn on *Enable beta features* in *About* and restart Revit, then click *Silk* to open its pane and sign in to osmus.app. See below. |
 
 ### Using Silk
 
@@ -327,6 +327,16 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.7.0
+
+- **[Silk](#using-silk)** (beta) now runs in Revit 2025, 2026 and 2027 as well as 2024, with all of its tools, the
+  pane and [AI apps (MCP)](docs/silk-mcp.md). Turn it on as before, in *About* > *Enable beta features*. It was tested
+  on Revit 2025.5, 2026.5 and 2027.4. On the earlier updates of these years Silk works, but does not run Dynamo graphs
+  (saved workflows and blocks among them), and says which Revit update runs them.
+- In Revit 2027, a graph whose Python nodes use CPython3 does not run, as its Dynamo has PythonNet3 only: Silk says so
+  before it runs anything.
+- Workflows saved in one Revit version run in the others.
 
 ## 2.6.0
 
@@ -562,6 +572,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.7.0 | Sumer Alhussein |
 | 2.6.0 | Sumer Alhussein |
 | 2.5.0 | Sumer Alhussein |
 | 2.4.0 | Sumer Alhussein |
