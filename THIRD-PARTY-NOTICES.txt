@@ -2,7 +2,8 @@ THIRD-PARTY NOTICES FOR OSMUS
 
 Osmus includes the open-source components below. Each is used under its own license, whose text follows; those
 licenses govern those components. Osmus itself is licensed under its End User License Agreement:
-https://github.com/sumer-alhussein/Osmus-download/blob/main/LICENSE.txt
+https://github.com/sumer-alhussein/Osmus-download/blob/main/LICENSE.txt, and Silk under its own:
+https://github.com/sumer-alhussein/Osmus-download/blob/main/SILK-LICENSE.txt
 
 Autodesk Revit, Dynamo and the WebView2 runtime that Silk's pane uses come with Revit and Windows; Osmus does not ship
 them.

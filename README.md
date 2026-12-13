@@ -358,6 +358,8 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
   tools among them, work without Osmus.
 - One *Share analytics* switch still covers both add-ins (*About*, or the Silk pane's settings). Osmus's notice no
   longer mentions Silk; Silk tells its own users once. The [privacy policy](PRIVACY.md) now covers both add-ins.
+- Each add-in has its own license agreement: Osmus the [Osmus agreement](LICENSE.txt), now without the Silk sections,
+  and Silk the [Silk agreement](SILK-LICENSE.txt), which takes them over.
 
 ## 2.7.0
 
@@ -627,12 +629,12 @@ Osmus started from the [geeWiz](https://github.com/aussieBIMguru/geeWiz) add-in 
 
 # License and support
 
-Osmus is provided under the [end user license agreement](LICENSE.txt), and the
-[third-party notices](THIRD-PARTY-NOTICES.txt) list the open-source components it includes. Osmus shares
-[analytics](#analytics) with osmus.app to improve Osmus, which you can turn off; Silk, a beta feature, sends your
-requests through osmus.app to your plan's AI service, once you agree: see the [privacy policy](PRIVACY.md). Silk's
-plans are sold under the [osmus.app terms](https://osmus.app/terms). Osmus is an independent add-in and is not
-affiliated with or endorsed by Autodesk, Inc.
+Osmus is provided under its [end user license agreement](LICENSE.txt), and Silk under
+[its own](SILK-LICENSE.txt); the [third-party notices](THIRD-PARTY-NOTICES.txt) list the open-source components they
+include. Osmus shares [analytics](#analytics) with osmus.app to improve Osmus, which you can turn off; Silk, an add-in
+in early access, sends your requests through osmus.app to your plan's AI service, once you agree: see the
+[privacy policy](PRIVACY.md). Silk's plans are sold under the [osmus.app terms](https://osmus.app/terms). Osmus and
+Silk are independent add-ins and are not affiliated with or endorsed by Autodesk, Inc.
 
 Questions, bugs and ideas: [open an issue](https://github.com/sumer-alhussein/Osmus-download/issues) or write to
 **support@osmus.app**.
