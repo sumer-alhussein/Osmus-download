@@ -26,9 +26,10 @@ productivity tools for BIM managers, architects and engineers:
 - **Session helpers** — colour view tabs per document, switch the UI theme, and a *Warden* that double-checks risky commands.
 - **Exports Manager** — batch export sheets and views to **PDF, DWG and DWF/DWFx** with saved profiles and custom file naming rules,
   and an export monitor to follow every file, cancel, and retry the ones that failed.
-- **Silk** (beta, Revit 2024 to 2027) — an assistant for Revit, in plain words, with a Silk plan on
+- **Silk** (Revit 2024 to 2027) — an assistant for Revit, in plain words, with a Silk plan on
   [osmus.app](https://osmus.app): it reads the model, acts on what you see, and proposes changes that wait for your
-  approval.
+  approval. From 2.8.0 it is an add-in of its own, in the same releases, that you install when you want it: its *Silk*
+  panel sits last on the *Osmus* tab (see [Silk](#silk)).
 - **Automatic updates** — new versions are downloaded in the background and installed when Revit closes.
 
 Osmus is developed by Sumer Alhussein. Contact: **support@osmus.app** · Follow Osmus on
@@ -54,6 +55,13 @@ Osmus is developed by Sumer Alhussein. Contact: **support@osmus.app** · Follow 
 Windows and Revit may warn you the first time: see [If Windows or Revit warns you](#if-windows-or-revit-warns-you).
 A newer version installs over the previous one — no need to uninstall first, and from 2.0.0 on Osmus installs new
 versions itself (see [Updates](#updates)).
+
+**Silk** has installers of its own in each release, from 2.8.0: `Silk-<version>-SingleUser.msi`,
+`Silk-<version>-MultiUser.msi` and `Silk.bundle.zip` (extracted into a folder named `Silk.bundle`). They install the
+same way and to the same places, for Revit 2024 to 2027, and Silk works with Osmus or without it: its *Silk* panel
+sits last on the *Osmus* tab, which Silk makes when Osmus is not installed. Until 2.7.0 Silk came inside Osmus, behind
+*Enable beta features*; Osmus 2.8.0 no longer carries it, so install Silk once, and it finds your sessions, library and
+settings where they were.
 
 Install Osmus one way for each Revit version: Revit loads every copy it finds, so Osmus says when it is installed twice,
 from the Autodesk Marketplace and with an Osmus installer. Installing Osmus for you only replaces a copy installed from
@@ -95,7 +103,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.7.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.8.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -115,6 +123,9 @@ The update uses the same kind of installation as yours (single-user MSI, all-use
 is checked against the checksum published with the release. Versions before 2.0.0 cannot update themselves: install
 2.0.0 once from the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/latest).
 
+Silk updates itself the same way, with its own files of each release and the *Update* button of its *Silk* panel. When
+Osmus and Silk update together, Revit starts again once, after both are installed.
+
 ## Analytics
 
 From version 2.3.0, Osmus shares analytics with osmus.app to improve Osmus: the tools you use and how they end,
@@ -122,10 +133,11 @@ errors, and what Silk adds to its activity log and sessions. File paths, project
 and keys are replaced by codes before anything leaves your computer, and pictures never do. Sharing is on by default,
 and a balloon tells you once, before anything is sent. Turn it off with **Share analytics** in *About* or in Silk's
 settings; *Delete uploaded data* deletes what your computer sent. A company can turn it off for its users with a
-policy. The [privacy policy](PRIVACY.md#analytics) says what is shared, and why.
+policy. From 2.8.0 Silk, installed on its own, shares its activity log and sessions itself, after telling you once,
+and the one switch covers both. The [privacy policy](PRIVACY.md#analytics) says what is shared, and why.
 
 ## Uninstall
-Windows **Settings → Apps → Installed apps → Osmus → Uninstall**, with Revit closed. The add-in files are removed
+Windows **Settings → Apps → Installed apps → Osmus** (or **Silk**) **→ Uninstall**, with Revit closed. The add-in files are removed
 from the Revit add-ins folder; your export profiles (`Documents\OsmusExportProfiles`) and settings
 (`%AppData%\Osmus`) are kept and can be deleted by hand.
 
@@ -136,7 +148,7 @@ The tools are grouped the way they appear in the ribbon.
 ## Osmus
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/Osmus.png" width="56" /> | **About** | Shows the installed version, the Revit version and links to this page, the releases, documentation, license and contact — and the [updates](#updates): status, *Check now* and the *Update automatically* switch. In Revit 2024 it also has the *Enable beta features* switch, which turns on [Silk](#silk). | Click *About*. Beta features start with Revit: restart Revit after switching them on or off. |
+| <img src="docs/images/Osmus.png" width="56" /> | **About** | Shows the installed version, the Revit version and links to this page, the releases, documentation, license and contact — and the [updates](#updates): status, *Check now* and the *Update automatically* switch. | Click *About*. |
 | <img src="docs/images/tools/General_Update.png" width="56" /> | **Update ready** | Appears when a new version of Osmus has been downloaded. | Click to restart Revit and install it now; otherwise it installs when you close Revit. |
 
 ## Sheet Composition
@@ -233,11 +245,12 @@ The tools are grouped the way they appear in the ribbon.
 ## Silk
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (beta) | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 to 2027. | Turn on *Enable beta features* in *About* and restart Revit, then click *Silk* to open its pane and sign in to osmus.app. See below. |
+| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 to 2027, an add-in of its own from 2.8.0. | Install Silk (see [Install](#install)), then click *Silk* in the *Silk* panel, the last on the *Osmus* tab, to open its pane and sign in to osmus.app. See below. |
+| <img src="docs/images/tools/General_Update.png" width="56" /> | **Update** | Silk's own updates: opens the release page, or, once a new version of Silk has been downloaded, restarts Revit and installs it. | Click it; otherwise a downloaded update installs when you close Revit. |
 
 ### Using Silk
 
-Silk is a beta feature: it is still being tested, and it may change before it is final.
+Silk is in early access: it is still being tested, and it may change before it is final.
 
 1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
    Silk plan. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's settings, to
@@ -328,6 +341,24 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 # Changelog
 
+## 2.8.0
+
+- **[Silk](#silk) becomes an add-in of its own** (Revit 2024 to 2027): install it beside Osmus or without it, with
+  `Silk-2.8.0-SingleUser.msi`, `Silk-2.8.0-MultiUser.msi` or `Silk.bundle.zip`, in the same release as Osmus and with
+  the same version (see [Install](#install)). Its *Silk* panel, with the Silk button and an *Update* button, stays last
+  on the *Osmus* tab (with Silk alone, Silk makes that tab), and Silk keeps itself up to date as Osmus does, with its
+  own release files. When both update together, Revit starts again once, after both are installed.
+- Osmus no longer carries Silk, and *About* no longer has *Enable beta features*. If you had beta features on, Osmus
+  says once where Silk went, with a link to this release, unless Silk already runs.
+- Everything Silk keeps stays where it was: sessions, the library, the activity log, its settings and its osmus.app
+  sign-in. Its MCP server moved to Silk's own folder (`…\Silk.Revit\Silk.Bridge.exe`): an AI app set up with the old
+  path shows in the pane's settings as set up for another copy, and *Connect* sets it up again
+  ([Silk and AI apps](docs/silk-mcp.md)).
+- Silk's Warden and Colored Tabs edits need Osmus in the same Revit; without it they say so. Its other tools, the Osmus
+  tools among them, work without Osmus.
+- One *Share analytics* switch still covers both add-ins (*About*, or the Silk pane's settings). Osmus's notice no
+  longer mentions Silk; Silk tells its own users once. The [privacy policy](PRIVACY.md) now covers both add-ins.
+
 ## 2.7.0
 
 - **[Silk](#using-silk)** (beta) now runs in Revit 2025, 2026 and 2027 as well as 2024, with all of its tools, the
@@ -361,7 +392,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
   with your project's usual types, or trace them from a plan picture or PDF placed in a floor plan.
 - The prompt box asks for your consent again, once: Silk now also sends your timers, the words of a timer that asks the
   prompt box, and the walls and openings it traces from a picture or PDF, as the
-  [privacy policy](PRIVACY.md#silk-beta-feature) says.
+  [privacy policy](PRIVACY.md#silk) says.
 
 ## 2.5.0
 
@@ -383,7 +414,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 - In the prompt box, a change Silk proposes now ends with its checks and suggestions, so you can ask for them once you
   approve.
 - The prompt box asks for your consent again, once: Silk's tools now also send how views show the model (their
-  visibility and graphics, filters, view templates and display), as the [privacy policy](PRIVACY.md#silk-beta-feature)
+  visibility and graphics, filters, view templates and display), as the [privacy policy](PRIVACY.md#silk)
   says.
 
 ## 2.4.0
@@ -402,12 +433,12 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 - Drag the bar between Silk's activity and its viewer to give either one more room; the pane remembers where you leave
   it.
 - The prompt box asks for your consent again, once: Silk's tools now also send the annotation in views, your project's
-  keynotes and the layers of walls, floors and roofs, as the [privacy policy](PRIVACY.md#silk-beta-feature) says.
+  keynotes and the layers of walls, floors and roofs, as the [privacy policy](PRIVACY.md#silk) says.
 
 ## 2.3.1
 
 - **[Silk](#using-silk)** (beta, Revit 2024): the prompt box asks for your consent again, once. Your requests now go to
-  AI model services in China and Singapore; the consent and the [privacy policy](PRIVACY.md#silk-beta-feature) give
+  AI model services in China and Singapore; the consent and the [privacy policy](PRIVACY.md#silk) give
   their countries, and osmus.app gives their names to anyone who asks.
 - Silk's settings show how much of the month's usage your plan has used as a percentage.
 
@@ -572,6 +603,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.8.0 | Sumer Alhussein |
 | 2.7.0 | Sumer Alhussein |
 | 2.6.0 | Sumer Alhussein |
 | 2.5.0 | Sumer Alhussein |

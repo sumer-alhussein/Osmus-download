@@ -1,9 +1,10 @@
 # Osmus Privacy Policy
 
-*Last updated: December 12, 2026 (Osmus 2.7.0)*
+*Last updated: December 13, 2026 (Osmus and Silk 2.8.0, when Silk became an add-in of its own)*
 
-Osmus is an add-in for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"). This policy explains what
-information Osmus handles, where it goes and why. osmus.app, where you sign in to use Silk, has its own
+Osmus and Silk are add-ins for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"); Silk installs on its own,
+beside Osmus or without it. This policy explains what information they handle, where it goes and why; where it says
+Osmus, it means Silk too unless it says otherwise. osmus.app, where you sign in to use Silk, has its own
 [privacy policy](https://osmus.app/privacy) for your account, your plan and what osmus.app keeps.
 
 ## In short
@@ -12,8 +13,8 @@ information Osmus handles, where it goes and why. osmus.app, where you sign in t
   sessions. File paths, project titles, user names, email addresses and keys are replaced by codes first, and pictures
   are never sent. Sharing is on by default, Osmus tells you before anything is sent, and you can turn it off at any
   time (see [Analytics](#analytics)).
-- Silk, a beta feature, sends your requests and what it reads of your model to osmus.app and your plan's AI service,
-  only after you agree to it (see [Silk](#silk-beta-feature)).
+- Silk sends your requests and what it reads of your model to osmus.app and your plan's AI service, only after you
+  agree to it (see [Silk](#silk)).
 - Everything else Osmus keeps stays on your computer.
 - We do not sell your data, show ads, track you on other sites, or use your data to train AI models.
 
@@ -28,7 +29,7 @@ or so while Revit runs.
 
 - The Osmus tools you run, how long each took and how it ended (done, cancelled or failed).
 - Errors in Osmus: their type, message and stack trace.
-- That Revit started, and whether beta features are on.
+- That Revit started with Osmus or Silk, and whether Silk runs beside Osmus.
 - The versions of Osmus, Revit, Windows and .NET, the language of Revit and of Windows, and a random ID Osmus made for
   this installation, which names no one.
 - Once you use Silk, what is added to its activity log and to the sessions of its prompt box: your requests, Silk's
@@ -73,8 +74,8 @@ analytics 12 months after they were sent.
 
 Osmus saves these files on your computer:
 
-- **Settings**: `%AppData%\Osmus\settings.osmus` (automatic updates, analytics, beta features, Warden, Colored Tabs,
-  the last export profile).
+- **Settings**: `%AppData%\Osmus\settings.osmus` (automatic updates, analytics, Warden, Colored Tabs, the last export
+  profile), which Osmus and Silk share.
 - **Export profiles** you save in the Exports Manager: `Documents\OsmusExportProfiles`.
 - **Logs** of exports, updates and errors: `%TEMP%\Osmus\Logs`, deleted after 30 days. They can contain file paths,
   project names and your Revit user name. They are not part of the analytics and never leave your computer unless you
@@ -85,7 +86,7 @@ Osmus saves these files on your computer:
   `%LocalAppData%\Osmus`.
 - **Silk**, once you use it: its settings and the graphs you save in `%AppData%\Osmus\Silk` (your sign-in to osmus.app
   and Silk's license are kept there, encrypted for your Windows user), the graphs it previews, the records of its
-  runs, its activity log (see [Silk](#silk-beta-feature) below), the sessions of its prompt box (in
+  runs, its activity log (see [Silk](#silk) below), the sessions of its prompt box (in
   `%LocalAppData%\Osmus\Silk\conversations`: each request with its steps and answer, the changes it proposed, what you
   decided and your ratings, kept 90 days or the newest 200 of a project; *Keep sessions on this computer* turns them
   off and *Clear sessions…* deletes them, in the pane's settings), its timers (their names, what they run and when,
@@ -112,10 +113,10 @@ Uninstalling Osmus removes the add-in; you can delete these folders by hand.
 Like any web request, the requests to osmus.app show your IP address to osmus.app and Cloudflare. If you downloaded
 Osmus from the Autodesk App Store, Autodesk handles that download under its own privacy statement.
 
-## Silk (beta feature)
+## Silk
 
-Silk is off until you turn on *Enable beta features* in *About* (Revit 2024 to 2027), and works once you sign in to osmus.app
-in its pane with an account that has a Silk plan. Signing in opens osmus.app's page in your browser, where you approve
+Silk is an add-in of its own for Revit 2024 to 2027 that you install when you want it, and works once you sign in to
+osmus.app in its pane with an account that has a Silk plan. Signing in opens osmus.app's page in your browser, where you approve
 a code; this computer then keeps its sign-in and a license from osmus.app, encrypted for your Windows user, and Silk
 renews them with osmus.app while Revit runs. osmus.app's [privacy policy](https://osmus.app/privacy) says what
 osmus.app keeps of your account, your plan and this computer.
@@ -168,7 +169,7 @@ one step that Revit's *Undo* takes back; files to write and graphs that act outs
 Each AI model service handles what it receives under its terms with osmus.app. Sending a request to them transfers it
 outside the European Union, to countries the European Commission has not found to protect personal data as the European
 Union does, so Silk sends it only with your consent. You can withdraw your consent or sign out of osmus.app in the
-pane's settings at any time, or turn beta features off.
+pane's settings at any time, or uninstall Silk.
 
 With the Max plan, and for Osmus testers, Silk also lets AI apps on the same computer use it (through the Model Context
 Protocol), over a connection that only your Windows user can open; it is not available to other accounts. Silk's

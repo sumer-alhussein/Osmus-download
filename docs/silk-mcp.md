@@ -1,14 +1,16 @@
 # Silk and AI apps (MCP)
 
-[Silk](../README.md#silk), a beta feature of Osmus for Revit 2024 to 2027, can also take its requests from an AI app that
+[Silk](../README.md#silk), an add-in for Revit 2024 to 2027 beside Osmus, can also take its requests from an AI app that
 supports the Model Context Protocol (MCP): the app reads the model and prepares changes with Silk's tools, and you
 check them and approve them in the Silk pane, as with the prompt box. This comes with osmus.app's **Max plan** (and
 works for Osmus testers); on the other plans, use Silk's prompt box ([Using Silk](../README.md#using-silk)).
 
 ## Before you start
 
-- Osmus 2.3.0 or later in Revit 2024, or Osmus 2.7.0 or later in Revit 2025, 2026 or 2027.
-- In *About* on the Osmus tab, **Enable beta features** is on, and Revit has been restarted since.
+- Silk 2.8.0 or later, installed with its own installer (`Silk-<version>-SingleUser.msi`, `-MultiUser.msi` or
+  `Silk.bundle.zip`, see [Install](../README.md#install)), in Revit 2024, 2025, 2026 or 2027. Until 2.7.0 Silk came
+  inside Osmus, behind *Enable beta features*, and its server was in Osmus's folder: an AI app set up then shows in the
+  pane's settings as set up for another copy, and *Connect* sets it up again.
 - Silk is signed in to osmus.app (*Sign in*, at the top of the Silk pane) with an account on the Max plan. Osmus
   testers can instead have Revit signed in with their Osmus test account (an Autodesk account ending in
   `@smdudin.net`) **before it finishes starting**: Silk checks the account when Revit starts.
@@ -24,15 +26,16 @@ for any other app.
 
 ### By hand
 
-Osmus installs Silk's MCP server, `Silk.Bridge.exe`, next to the add-in. Add it to your AI app as an MCP server the
-app starts itself (a *stdio* or *command* server), with no arguments:
+Silk installs its MCP server, `Silk.Bridge.exe`, next to the add-in, for each Revit version. Add it to your AI app
+as an MCP server the app starts itself (a *stdio* or *command* server), with no arguments. These are Revit 2024's
+paths; for another version, put its year in the path:
 
-| Osmus installed with | Path of `Silk.Bridge.exe` |
+| Silk installed with | Path of `Silk.Bridge.exe` |
 |---|---|
-| The single-user installer | `%AppData%\Autodesk\Revit\Addins\2024\Osmus\Silk.Bridge.exe` |
-| The all-users installer | `C:\ProgramData\Autodesk\Revit\Addins\2024\Osmus\Silk.Bridge.exe` |
-| The bundle, for you only | `%AppData%\Autodesk\ApplicationPlugins\Osmus.bundle\Contents\2024\Osmus\Silk.Bridge.exe` |
-| The bundle, for all users | `C:\ProgramData\Autodesk\ApplicationPlugins\Osmus.bundle\Contents\2024\Osmus\Silk.Bridge.exe` |
+| The single-user installer | `%AppData%\Autodesk\Revit\Addins\2024\Silk.Revit\Silk.Bridge.exe` |
+| The all-users installer | `C:\ProgramData\Autodesk\Revit\Addins\2024\Silk.Revit\Silk.Bridge.exe` (Revit 2027: `C:\Program Files\Autodesk\Revit\Addins\2027\Silk.Revit\Silk.Bridge.exe`) |
+| The bundle, for you only | `%AppData%\Autodesk\ApplicationPlugins\Silk.bundle\Contents\2024\Silk.Revit\Silk.Bridge.exe` |
+| The bundle, for all users | `C:\ProgramData\Autodesk\ApplicationPlugins\Silk.bundle\Contents\2024\Silk.Revit\Silk.Bridge.exe` |
 
 Most AI apps take an entry like this in their MCP settings file. Write the full path, with your own user folder
 (settings files do not expand `%AppData%`), and restart the app:
@@ -41,7 +44,7 @@ Most AI apps take an entry like this in their MCP settings file. Write the full 
 {
   "mcpServers": {
     "silk": {
-      "command": "C:\\Users\\<you>\\AppData\\Roaming\\Autodesk\\Revit\\Addins\\2024\\Osmus\\Silk.Bridge.exe"
+      "command": "C:\\Users\\<you>\\AppData\\Roaming\\Autodesk\\Revit\\Addins\\2024\\Silk.Revit\\Silk.Bridge.exe"
     }
   }
 }
@@ -54,7 +57,7 @@ VS Code (agent mode) takes the same server in its `mcp.json`, under `"servers"`:
   "servers": {
     "silk": {
       "type": "stdio",
-      "command": "C:\\Users\\<you>\\AppData\\Roaming\\Autodesk\\Revit\\Addins\\2024\\Osmus\\Silk.Bridge.exe"
+      "command": "C:\\Users\\<you>\\AppData\\Roaming\\Autodesk\\Revit\\Addins\\2024\\Silk.Revit\\Silk.Bridge.exe"
     }
   }
 }
@@ -105,11 +108,11 @@ Silk's server talks to the Revit that started last. To choose another one, add i
 
 | Your AI app reports | What to do |
 |---|---|
-| *No Revit with Osmus Silk is running* | Start Revit (2024 to 2027) with beta features on and open a project. |
+| *No Revit with Silk is running* | Start Revit (2024 to 2027) with Silk installed and open a project. |
 | *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane with an account on the Max plan (testers: sign Revit in with your test account, then restart Revit). |
 | *Revit did not answer within 5 minutes* | Revit is busy, or waiting in a dialog: answer the dialog, then ask again. |
 
 ## Updates
 
-Osmus installs a downloaded update when Revit closes. Close your AI app first: while it runs `Silk.Bridge.exe`, the
+Silk installs a downloaded update when Revit closes. Close your AI app first: while it runs `Silk.Bridge.exe`, the
 installer cannot replace that file.
