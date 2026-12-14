@@ -260,8 +260,6 @@ The tools are grouped the way they appear in the ribbon.
 
 ### Using Silk
 
-Silk is in early access: it is still being tested, and it may change before it is final.
-
 1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
    Silk plan (an account's first sign-in starts a free 14-day trial of Silk Max, with no card needed). The prompt box
    then uses your plan's model, with no key of your own. Agree, in the pane's settings, to send your requests to it
@@ -367,6 +365,8 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
   exports write PDF, DWG and DWF files.
 - **Silk's pane says when a trial ends**, in its settings and in the tooltip of its account button. An osmus.app
   account's first sign-in from Silk now starts a free 14-day trial of Silk Max, with every tool and MCP.
+- **Silk's [license agreement](SILK-LICENSE.txt)** no longer calls Silk early access, and says how each copy is
+  updated: a copy from the Autodesk Marketplace through the Marketplace only, the others as before.
 
 ## 2.9.1
 
@@ -691,9 +691,8 @@ Osmus started from the [geeWiz](https://github.com/aussieBIMguru/geeWiz) add-in 
 
 Osmus is provided under its [end user license agreement](LICENSE.txt), and Silk under
 [its own](SILK-LICENSE.txt); the [third-party notices](THIRD-PARTY-NOTICES.txt) list the open-source components they
-include. Osmus shares [analytics](#analytics) with osmus.app to improve Osmus, which you can turn off; Silk, an add-in
-in early access, sends your requests through osmus.app to your plan's AI service, once you agree: see the
-[privacy policy](PRIVACY.md). Silk's plans are sold under the [osmus.app terms](https://osmus.app/terms). Osmus and
+include. Osmus shares [analytics](#analytics) with osmus.app to improve Osmus, which you can turn off; Silk sends your
+requests through osmus.app to your plan's AI service, once you agree: see the [privacy policy](PRIVACY.md). Silk's plans are sold under the [osmus.app terms](https://osmus.app/terms). Osmus and
 Silk are independent add-ins and are not affiliated with or endorsed by Autodesk, Inc.
 
 Questions, bugs and ideas: [open an issue](https://github.com/sumer-alhussein/Osmus-download/issues) or write to

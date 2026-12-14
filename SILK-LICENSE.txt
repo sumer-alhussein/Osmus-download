@@ -1,5 +1,5 @@
 END USER LICENSE AGREEMENT (EULA) FOR SILK
-Last updated: December 13, 2026 (Silk 2.8.0)
+Last updated: December 14, 2026 (Silk 2.9.2)
 Copyright (c) 2025-2026 Sumer Alhussein. All rights reserved.
 
 This agreement is between you (the person, or the organization, that installs or uses Silk) and Sumer Alhussein, who
@@ -25,11 +25,11 @@ You may not:
 - Get around the checks that limit paid features to the plans that include them, or share an osmus.app account or a
   plan's seats beyond what the plan allows.
 
-3. EARLY ACCESS, OSMUS.APP AND PAID FEATURES
-Silk is in early access: it may change, be limited or stop at any time. Silk needs an account on osmus.app with a plan
-that includes it. Accounts, plans, their prices, payments, renewals, cancellations and refunds are governed by the
-osmus.app Terms of Service (https://osmus.app/terms), which prevail over this agreement for them. The developer may
-introduce, change or end paid features and plans.
+3. OSMUS.APP AND PAID FEATURES
+Silk needs an account on osmus.app with a plan that includes it, such as its free trial. Accounts, plans, trials, their
+prices, payments, renewals, cancellations and refunds are governed by the osmus.app Terms of Service
+(https://osmus.app/terms), which prevail over this agreement for them. The developer may introduce, change or end paid
+features, plans and trials, and Silk's features may change from one version to the next.
 
 4. AI OUTPUT AND YOUR MODELS
 Silk uses AI models, which can be wrong. Silk shows each change it proposes before applying it, unless you turn on
@@ -46,9 +46,11 @@ switch covers both add-ins). If you install Silk for other people, such as your 
 responsible for telling them, or for turning analytics off for them with the policy the Privacy Policy describes.
 
 6. UPDATES
-When automatic updates are on (the default), Silk checks for new versions, downloads them and installs them when Revit
-closes; you can turn automatic updates off in Osmus's About dialog, which covers both add-ins. This agreement applies to
-updates, unless an update comes with its own.
+A copy of Silk installed from the Autodesk Marketplace is updated through the Autodesk Marketplace only: it does not
+check for, download or install new versions itself. Other copies, when automatic updates are on (the default), check for
+new versions, download them and install them when Revit closes; where Osmus is installed beside Silk, you can turn
+automatic updates off in Osmus's About dialog, which covers both add-ins. This agreement applies to updates, unless an
+update comes with its own.
 
 7. THIRD-PARTY SOFTWARE
 The Software includes open-source components under their own licenses, listed in THIRD-PARTY-NOTICES.txt, which ships
