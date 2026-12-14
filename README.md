@@ -103,7 +103,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.8.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -205,14 +205,15 @@ The tools are grouped the way they appear in the ribbon.
 ## Windows
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/tools/Settings_ColourTabs.png" width="56" /> | **Colored Tabs** | Colors the view tabs by document, so views of different models (and links) are easy to tell apart. Revit 2023 and 2024 only: later versions do not let add-ins color the tabs, so the button is not on their ribbon. | Click to turn it on or off; remembered between sessions. Turning it off gives the tabs Revit's colors back. |
+| <img src="docs/images/tools/Settings_ColourTabs.png" width="56" /> | **Colored Tabs** | Colors the view tabs by document, so views of different models (and links) are easy to tell apart. Revit 2023 to 2027. | Click to turn it on or off; remembered between sessions. Turning it off gives the tabs Revit's colors back. |
 | <img src="docs/images/tools/Settings_UiToggle.png" width="56" /> | **Light / Dark mode** | Switches the Revit user interface between light and dark theme (Revit 2024 and later). | Click to switch. **Shift + click** also sets the drawing canvas to dark. |
 
 ## Export
 | | Tool | What it does | How to use |
 |---|---|---|---|
 | <img src="docs/images/tools/Export_Schedule.png" width="56" /> | **Schedule to Excel** | Exports the schedule shown in the active view to an Excel file. | Open a schedule view, click, choose a folder → `Export schedule.xlsx`. |
-| <img src="docs/images/tools/Dev_ExportsManager.png" width="56" /> | **Exports Manager** | Exports sheets and views to **PDF**, **DWG** and **DWF/DWFx** in one go, with saved profiles, per-format options and custom file names. | See below. |
+| <img src="docs/images/tools/Dev_ExportsManager.png" width="56" /> | **Exports Manager** | Exports sheets and views to **PDF**, **DWG**, **DWF/DWFx** and **images** in one go, with saved profiles, per-format options and custom file names. The sheet list's *Size* column gives each sheet's paper (A1, ARCH D, …) with a small portrait or landscape mark. | See below. |
+| <img src="docs/images/tools/Export_QuickImage.png" width="56" /> | **Quick Image** | Exports the active view (a plan, a section, a 3D view, a sheet…) as an image in one click, with the defaults of Revit's *Export Image* until you change them. It never replaces an earlier image: a second one of a view is named "name (2)". | Click to save the image in your Downloads folder. Its slide-out, **Quick Image Settings**, sets the folder, the export range (the current window or its visible portion) and the image options. |
 
 ### Using the Exports Manager
 
@@ -220,7 +221,7 @@ The tools are grouped the way they appear in the ribbon.
    a *Default* profile. Everything in the window (formats, options, naming rules, save location, the list shown) is
    stored in the profile. With *Auto-save profile on Export* ticked (the default), the profile is saved every time you
    export.
-2. **Save Location** — the folder that receives the files; each format goes into its own `PDF`, `DWG` or `DWF` sub-folder.
+2. **Save Location** — the folder that receives the files; each format goes into its own `PDF`, `DWG`, `DWF` or `Images` sub-folder.
    Leave it empty to export to `Documents\Osmus\<project name>`.
 3. **Select Model** — the host model or one of its loaded links.
 4. **Sheets List / Sheets / Views** — show the sheets of a sheet list schedule, all sheets, or the exportable views
@@ -229,8 +230,10 @@ The tools are grouped the way they appear in the ribbon.
 5. **Custom file name** — click the pencil next to the *file name* box to build the naming rule from sheet/view
    parameters, project information and date/user values, each with a prefix, suffix and separator. Sheets and views
    have separate rules; the defaults are `<Sheet Number> - <Sheet Name>` and `<View Name>`.
-6. **Export PDF / DWF / DWG** — switch each format on or off and open its options (paper, zoom, colours, raster
-   quality, *Combine into a single file*, DWG export setup, xrefs…).
+6. **Export PDF / DWF / DWG / Image** — switch each format on or off and open its options (paper, zoom, colours,
+   raster quality, *Combine into a single file*, DWG export setup, xrefs…). The image options are those of Revit's
+   *Export Image*: zoom to a percentage of the actual size or fit to a number of pixels, the formats of shaded and
+   other views, and the raster quality.
 7. **Export** — opens the **export monitor**, which exports the files one by one and shows each of them with its
    format and status, a progress ring with the percentage, the start time, the elapsed time and an estimate of the
    time left. A file that could not be written (for example a PDF that is still open in a viewer) is marked as
@@ -340,6 +343,27 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.0
+
+- **Images in the [Exports Manager](#using-the-exports-manager)**: a new *Export Image* card exports the selected
+  sheets and views as images, with the size and format options of Revit's *Export Image* dialog (zoom to a percentage
+  of the actual size or fit to a number of pixels; the formats of shaded and other views; the raster quality).
+  Profiles keep them, and the images go to an *Images* folder in the save location. As with that dialog's default
+  options, the images leave out reference and work planes, scope boxes, crop boundaries and the tags of views on no
+  sheet: Revit exports images for add-ins with these options only.
+- **[Quick Image](#export)** (Export panel) exports the active view as an image in one click, with Revit's *Export
+  Image* defaults until you change them in **Quick Image Settings**, the panel's slide-out: the folder (by default your
+  Downloads folder), the export range (the current window or its visible portion) and the image options. It never
+  replaces an earlier image: a second one of a view is named "name (2)".
+- The Exports Manager's *Size* column gives each sheet's paper, read from its title block (A0 to A6, B0 to B5, ANSI
+  and ARCH sizes, or its size in millimeters or inches), with a small mark that shows portrait or landscape. It used
+  to show N/A.
+- **[Colored Tabs](#windows) is back in Revit 2025, 2026 and 2027**: the button returns to their ribbon, and the view
+  tabs are colored by document as in Revit 2023 and 2024. Silk's `colored_tabs` edit turns it on or off in every
+  version too.
+- The [third-party notices](THIRD-PARTY-NOTICES.txt) that ship with both add-ins name their two agreements,
+  [Osmus's](LICENSE.txt) and [Silk's](SILK-LICENSE.txt).
 
 ## 2.8.0
 
@@ -605,6 +629,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.9.0 | Sumer Alhussein |
 | 2.8.0 | Sumer Alhussein |
 | 2.7.0 | Sumer Alhussein |
 | 2.6.0 | Sumer Alhussein |
