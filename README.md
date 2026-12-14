@@ -30,7 +30,8 @@ productivity tools for BIM managers, architects and engineers:
   [osmus.app](https://osmus.app): it reads the model, acts on what you see, and proposes changes that wait for your
   approval. From 2.8.0 it is an add-in of its own, in the same releases, that you install when you want it: its *Silk*
   panel sits last on the *Osmus* tab (see [Silk](#silk)).
-- **Automatic updates** — new versions are downloaded in the background and installed when Revit closes.
+- **Automatic updates** — new versions are downloaded in the background and installed when Revit closes (a copy from
+  the Autodesk Marketplace is updated there).
 
 Osmus is developed by Sumer Alhussein. Contact: **support@osmus.app** · Follow Osmus on
 [LinkedIn](https://www.linkedin.com/company/osmus-tools/) for new releases.
@@ -103,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.1-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -122,6 +123,11 @@ From version 2.0.0, Osmus keeps itself up to date:
 The update uses the same kind of installation as yours (single-user MSI, all-users MSI or bundle), and every download
 is checked against the checksum published with the release. Versions before 2.0.0 cannot update themselves: install
 2.0.0 once from the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/latest).
+
+A copy installed from the [Autodesk Marketplace](https://marketplace.autodesk.com/apps/b52e8d6f-72d9-4775-92b1-2a4e92f02e30)
+does not update itself. Autodesk requires every copy of a Marketplace app to come from the Marketplace, so its new
+versions are published there, and *About* links to its page. Marketplace copies that updated themselves from this page
+before 2.9.1 stop doing so once they have 2.9.1.
 
 Silk updates itself the same way, with its own files of each release and the *Update* button of its *Silk* panel. When
 Osmus and Silk update together, Revit starts again once, after both are installed.
@@ -148,7 +154,7 @@ The tools are grouped the way they appear in the ribbon.
 ## Osmus
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/Osmus.png" width="56" /> | **About** | Shows the installed version, the Revit version and links to this page, the releases, documentation, license and contact — and the [updates](#updates): status, *Check now* and the *Update automatically* switch. | Click *About*. |
+| <img src="docs/images/Osmus.png" width="56" /> | **About** | Shows the installed version, the Revit version and links to this page, the releases, documentation, license and contact — and the [updates](#updates): status, *Check now* and the *Update automatically* switch (a copy from the Autodesk Marketplace links to its Marketplace page instead). | Click *About*. |
 | <img src="docs/images/tools/General_Update.png" width="56" /> | **Update ready** | Appears when a new version of Osmus has been downloaded. | Click to restart Revit and install it now; otherwise it installs when you close Revit. |
 
 ## Sheet Composition
@@ -343,6 +349,15 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.1
+
+- **Copies installed from the Autodesk Marketplace update through the Marketplace only.** Autodesk requires every
+  copy of a Marketplace app to come from the Marketplace, so these copies no longer check this page for a new version
+  or install one from here. *[About](#osmus)* says so and links to the Marketplace page. Copies that updated
+  themselves from here before are recognized as well, by the folder the Marketplace installed them into.
+- **Silk installed for all users** now updates with Silk's installer. Since 2.8.0, an administrator's copy fetched
+  Osmus's installer instead.
 
 ## 2.9.0
 
@@ -629,6 +644,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.9.1 | Sumer Alhussein |
 | 2.9.0 | Sumer Alhussein |
 | 2.8.0 | Sumer Alhussein |
 | 2.7.0 | Sumer Alhussein |
