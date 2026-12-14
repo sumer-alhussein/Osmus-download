@@ -2,8 +2,9 @@
 
 [Silk](../README.md#silk), an add-in for Revit 2024 to 2027 beside Osmus, can also take its requests from an AI app that
 supports the Model Context Protocol (MCP): the app reads the model and prepares changes with Silk's tools, and you
-check them and approve them in the Silk pane, as with the prompt box. This comes with osmus.app's **Max plan** (and
-works for Osmus testers); on the other plans, use Silk's prompt box ([Using Silk](../README.md#using-silk)).
+check them and approve them in the Silk pane, as with the prompt box. This comes with osmus.app's **Max plan** and its
+14-day trial (and works for Osmus testers); on the other plans, use Silk's prompt box
+([Using Silk](../README.md#using-silk)).
 
 ## Before you start
 
@@ -11,8 +12,8 @@ works for Osmus testers); on the other plans, use Silk's prompt box ([Using Silk
   `Silk.bundle.zip`, see [Install](../README.md#install)), in Revit 2024, 2025, 2026 or 2027. Until 2.7.0 Silk came
   inside Osmus, behind *Enable beta features*, and its server was in Osmus's folder: an AI app set up then shows in the
   pane's settings as set up for another copy, and *Connect* sets it up again.
-- Silk is signed in to osmus.app (*Sign in*, at the top of the Silk pane) with an account on the Max plan. Osmus
-  testers can instead have Revit signed in with their Osmus test account (an Autodesk account ending in
+- Silk is signed in to osmus.app (*Sign in*, at the top of the Silk pane) with an account on the Max plan or its trial.
+  Osmus testers can instead have Revit signed in with their Osmus test account (an Autodesk account ending in
   `@smdudin.net`) **before it finishes starting**: Silk checks the account when Revit starts.
 - A project is open.
 
@@ -109,7 +110,7 @@ Silk's server talks to the Revit that started last. To choose another one, add i
 | Your AI app reports | What to do |
 |---|---|
 | *No Revit with Silk is running* | Start Revit (2024 to 2027) with Silk installed and open a project. |
-| *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane with an account on the Max plan (testers: sign Revit in with your test account, then restart Revit). |
+| *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane with an account on the Max plan or its trial (testers: sign Revit in with your test account, then restart Revit). |
 | *Revit did not answer within 5 minutes* | Revit is busy, or waiting in a dialog: answer the dialog, then ask again. |
 
 ## Updates

@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.1-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.2-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -130,7 +130,8 @@ versions are published there, and *About* links to its page. Marketplace copies 
 before 2.9.1 stop doing so once they have 2.9.1.
 
 Silk updates itself the same way, with its own files of each release and the *Update* button of its *Silk* panel. When
-Osmus and Silk update together, Revit starts again once, after both are installed.
+Osmus and Silk update together, Revit starts again once, after both are installed. Silk installed from the Autodesk
+Marketplace, once its listing is out, does not update itself either: the last line of its pane links to its page there.
 
 ## Analytics
 
@@ -262,8 +263,9 @@ The tools are grouped the way they appear in the ribbon.
 Silk is in early access: it is still being tested, and it may change before it is final.
 
 1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
-   Silk plan. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's settings, to
-   send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and where).
+   Silk plan (an account's first sign-in starts a free 14-day trial of Silk Max, with no card needed). The prompt box
+   then uses your plan's model, with no key of your own. Agree, in the pane's settings, to send your requests to it
+   (see the [privacy policy](PRIVACY.md) for what is sent, and where).
 2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
    box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
    a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
@@ -345,10 +347,26 @@ In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors ar
 
 Silk does not get every request right yet: read what it would change before you apply it.
 
-With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from its settings: see
+With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from its settings: see
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.2
+
+- **Silk installed from the Autodesk Marketplace updates through the Marketplace only**, as Osmus has since 2.9.1: it
+  never checks this page for a new version or installs one from here. The last line of Silk's pane says where the copy
+  came from and links to Silk's Marketplace page (Silk's page on osmus.app until its listing is out). Osmus and Silk
+  also recognize a Marketplace copy by its missing updater, and such a copy no longer reports an update another copy
+  left behind.
+- **Silk installed from the Autodesk Marketplace runs its prompt box on osmus.app only**, as its listing declares: its
+  settings never offer a service and key of your own.
+- **Silk's tools for AI apps (MCP)** describe what each tool does and nothing more, as the Autodesk Marketplace asks of
+  MCP tools. What they told the AI model is in Silk's guides, which the AI app reads before it first uses a tool.
+- **Silk knows Quick Image**: asked for an image file of a view, it points to *Quick Image* on the ribbon, since its own
+  exports write PDF, DWG and DWF files.
+- **Silk's pane says when a trial ends**, in its settings and in the tooltip of its account button. An osmus.app
+  account's first sign-in from Silk now starts a free 14-day trial of Silk Max, with every tool and MCP.
 
 ## 2.9.1
 
@@ -644,6 +662,7 @@ With the Max plan, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from
 
 | Release | Contributors |
 |---|---|
+| 2.9.2 | Sumer Alhussein |
 | 2.9.1 | Sumer Alhussein |
 | 2.9.0 | Sumer Alhussein |
 | 2.8.0 | Sumer Alhussein |
