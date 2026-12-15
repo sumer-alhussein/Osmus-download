@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.3-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.4-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -349,6 +349,12 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.4
+
+- **Silk's MCP server and add-in manifest name it *Silk AI Assistant***, the name Silk takes on the Autodesk
+  Marketplace. AI apps show the server as *Silk AI Assistant (Osmus)* (it was *Silk for Revit (Osmus)*), and their
+  settings still call it `silk`, so nothing needs connecting again.
 
 ## 2.9.3
 
@@ -668,6 +674,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.4 | Sumer Alhussein |
 | 2.9.3 | Sumer Alhussein |
 | 2.9.2 | Sumer Alhussein |
 | 2.9.1 | Sumer Alhussein |
