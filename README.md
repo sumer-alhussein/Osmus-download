@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.5-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.6-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -238,7 +238,9 @@ The tools are grouped the way they appear in the ribbon.
    parameters, project information and date/user values, each with a prefix, suffix and separator. Sheets and views
    have separate rules; the defaults are `<Sheet Number> - <Sheet Name>` and `<View Name>`.
 6. **Export PDF / DWF / DWG / Image** — switch each format on or off and open its options (paper, zoom, colours,
-   raster quality, *Combine into a single file*, DWG export setup, xrefs…). The image options are those of Revit's
+   raster quality, *Combine into a single file*, DWG export setup, xrefs…). *Combine into a single file* gives one
+   PDF and one DWF or DWFx for all the selected sheets and views, named after the project. The DWF options' *Optimize*
+   makes each DWF or DWFx file smaller without changing what it shows. The image options are those of Revit's
    *Export Image*: zoom to a percentage of the actual size or fit to a number of pixels, the formats of shaded and
    other views, and the raster quality.
 7. **Export** — opens the **export monitor**, which exports the files one by one and shows each of them with its
@@ -351,6 +353,18 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.6
+
+- **DWF and DWFx files are combined.** In the [Exports Manager](#using-the-exports-manager), *Combine into a single
+  file* now puts the selected sheets and views into one DWF or DWFx named after the project, a page each, as it does
+  for the PDF. Before, every sheet came out as a file of its own. The DWF options' *Merge Views* box, which did
+  nothing, is gone.
+- **Optimize, for smaller DWF and DWFx files.** A new switch in the DWF options: once Revit has written a file, Osmus
+  stores its images again without loss in the fewest colors they need and compresses the file again. It keeps the new
+  file only when it is smaller and every image shows exactly the same pixels. DWFx files of shaded, rendered or raster
+  views gain the most (two sheets of 3D views: 7.7% smaller in Revit 2025 to 2027, 4.4% in Revit 2024); drawings of
+  lines only, and DWF files, stay as Revit wrote them.
 
 ## 2.9.5
 
@@ -694,6 +708,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.6 | Sumer Alhussein |
 | 2.9.5 | Sumer Alhussein, Ghanem Ghanem |
 | 2.9.4 | Sumer Alhussein |
 | 2.9.3 | Sumer Alhussein |
