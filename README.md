@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.4-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.5-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -260,10 +260,10 @@ The tools are grouped the way they appear in the ribbon.
 
 ### Using Silk
 
-1. **Sign in** — click *Sign in* at the top of the pane and approve the code on osmus.app, with an account that has a
-   Silk plan (an account's first sign-in starts a free 14-day trial of Silk Max, with no card needed). The prompt box
-   then uses your plan's model, with no key of your own. Agree, in the pane's settings, to send your requests to it
-   (see the [privacy policy](PRIVACY.md) for what is sent, and where).
+1. **Sign in** — click *Sign in* at the top of the pane and type your email on osmus.app's page, with an account that
+   has a Silk plan (an account's first sign-in starts a free 14-day trial of Silk Max, with no card needed): Silk
+   connects by itself. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's
+   settings, to send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and where).
 2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
    box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
    a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
@@ -278,7 +278,9 @@ The tools are grouped the way they appear in the ribbon.
    type or line style that looks as asked, or makes one named after its look. The pane shows the shapes before you
    approve them. On sheets Silk draws lines only, as Revit does: draw regions in a drafting view and place it on the
    sheet.
-5. **Annotating** — Silk dimensions, tags, notes, keynotes and details plans, sections, elevations and details as your
+5. **Annotating** — ask in a few words ("add dimensions to this plan", "dimension this section", "حط قياسات على
+   البلان") and Silk annotates the whole drawing as such a view needs, in one change; asked again, it adds only what
+   is missing. Silk dimensions, tags, notes, keynotes and details plans, sections, elevations and details as your
    project does: it reads how your views are annotated (text and tag types, dimension rows, where labels stand), places
    one item at a time, looks at it and fixes it, then proposes the whole drawing as one change. It checks a view's
    annotation (labels that overlap, strings that cross, notes whose words differ from what they point at) and fixes
@@ -349,6 +351,24 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.5
+
+- **Ask Silk for dimensions in a few words, and the whole drawing gets them.** "Add dimensions to this plan" (or "حط
+  قياسات على البلان") draws, in one change you approve, all the plan needs: its sides in rows, every room's width and
+  depth, curved walls by their arc length, the doors and windows along their walls, and tags on the rooms, doors,
+  windows and walls. A section or an elevation gets its levels, heights, grids and what it cuts; a stair its steps,
+  counted and measured; a detail its layers, named in your project's words. Silk looks its work over before it shows
+  it, leaves out what is hidden or would not read at the view's scale, and asked again it adds only what is missing.
+  Dimensions get short witness lines, and spot levels a clear place of their own.
+- **Silk's prompt box recovers from errors that used to end a request**, and understands more everyday Arabic.
+- **Silk's pane describes osmus.app's new sign-in**: *Sign in* opens osmus.app's page, where you type your email, and
+  Silk connects by itself, with no code to approve. Once you are signed in, Revit comes forward, or its button on the
+  taskbar flashes.
+- **The candy is alive**: bubbles move inside the candy in *About*, in three looks that take turns, and the candy
+  stands beside Silk's waiting line while a request runs, with a shake every few seconds. Where Windows' animation
+  effects are off, it stands still.
+- The [privacy policy](PRIVACY.md) says that you sign in to osmus.app with your email.
 
 ## 2.9.4
 
@@ -674,6 +694,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.5 | Sumer Alhussein, Ghanem Ghanem |
 | 2.9.4 | Sumer Alhussein |
 | 2.9.3 | Sumer Alhussein |
 | 2.9.2 | Sumer Alhussein |
