@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.6-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.7-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -157,6 +157,7 @@ The tools are grouped the way they appear in the ribbon.
 |---|---|---|---|
 | <img src="docs/images/Osmus.png" width="56" /> | **About** | Shows the installed version, the Revit version and links to this page, the releases, documentation, license and contact — and the [updates](#updates): status, *Check now* and the *Update automatically* switch (a copy from the Autodesk Marketplace links to its Marketplace page instead). | Click *About*. |
 | <img src="docs/images/tools/General_Update.png" width="56" /> | **Update ready** | Appears when a new version of Osmus has been downloaded. | Click to restart Revit and install it now; otherwise it installs when you close Revit. |
+| <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** (faded) | Shown only where Osmus is installed without [Silk](#silk), in Revit 2024 to 2027, in a *Silk AI* panel at the end of the tab: it offers Silk AI Assistant's free 14-day trial. It goes once Silk is installed. | Click it to open Silk's download (a copy from the Autodesk Marketplace opens Silk's Marketplace page). |
 
 ## Sheet Composition
 | | Tool | What it does | How to use |
@@ -259,6 +260,7 @@ The tools are grouped the way they appear in the ribbon.
 |---|---|---|---|
 | <img src="docs/images/tools/Silk_SilkPane.png" width="56" /> | **Silk** | An assistant for Revit, in plain words: it reads the model, acts on what you see (selects, opens a view, zooms), and proposes changes, as direct edits or a Dynamo graph, that change nothing until you approve. Revit 2024 to 2027, an add-in of its own from 2.8.0. | Install Silk (see [Install](#install)), then click *Silk* in the *Silk* panel, the last on the *Osmus* tab, to open its pane and sign in to osmus.app. See below. |
 | <img src="docs/images/tools/General_Update.png" width="56" /> | **Update** | Silk's own updates: opens the release page, or, once a new version of Silk has been downloaded, restarts Revit and installs it. | Click it; otherwise a downloaded update installs when you close Revit. |
+| <img src="docs/images/Osmus.png" width="56" /> | **Osmus** (faded) | Shown only where Silk is installed without Osmus, in an *Osmus Tools* panel before Silk's: Silk works better with Osmus's tools, which are free. It goes once Osmus is installed. | Click it to open Osmus's download (a copy from the Autodesk Marketplace opens Osmus's Marketplace page). |
 
 ### Using Silk
 
@@ -353,6 +355,14 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.7
+
+- **Each add-in shows where the other is missing.** Osmus, in Revit 2024 to 2027, ends the *Osmus* tab with a *Silk
+  AI* panel and a faded **Silk** button where Silk is not installed: its tooltip offers Silk AI Assistant's free 14-day
+  trial, and a click opens Silk's download. Silk, installed without Osmus, adds an *Osmus Tools* panel with a faded
+  **Osmus** button: Silk works better with Osmus Productivity Tools, which are free, and a click opens their download.
+  With both installed, neither shows. Copies from the Autodesk Marketplace open the other add-in's Marketplace page.
 
 ## 2.9.6
 
@@ -708,6 +718,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.7 | Sumer Alhussein |
 | 2.9.6 | Sumer Alhussein |
 | 2.9.5 | Sumer Alhussein, Ghanem Ghanem |
 | 2.9.4 | Sumer Alhussein |
