@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.7-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.8-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -240,10 +240,11 @@ The tools are grouped the way they appear in the ribbon.
    have separate rules; the defaults are `<Sheet Number> - <Sheet Name>` and `<View Name>`.
 6. **Export PDF / DWF / DWG / Image** — switch each format on or off and open its options (paper, zoom, colours,
    raster quality, *Combine into a single file*, DWG export setup, xrefs…). *Combine into a single file* gives one
-   PDF and one DWF or DWFx for all the selected sheets and views, named after the project. The DWF options' *Optimize*
-   makes each DWF or DWFx file smaller without changing what it shows. The image options are those of Revit's
-   *Export Image*: zoom to a percentage of the actual size or fit to a number of pixels, the formats of shaded and
-   other views, and the raster quality.
+   PDF and one DWF or DWFx for all the selected sheets and views, named after the project, its pages in the order of
+   the list. The DWF options' *Optimize* makes DWF and DWFx files with pictures much smaller: each picture keeps 300
+   dots per inch at its size on the sheet, photos and scans become high-quality JPEGs, and lines and text stay the
+   same. The image options are those of Revit's *Export Image*: zoom to a percentage of the actual size or fit to a
+   number of pixels, the formats of shaded and other views, and the raster quality.
 7. **Export** — opens the **export monitor**, which exports the files one by one and shows each of them with its
    format and status, a progress ring with the percentage, the start time, the elapsed time and an estimate of the
    time left. A file that could not be written (for example a PDF that is still open in a viewer) is marked as
@@ -355,6 +356,18 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.8
+
+- **Optimize now makes DWF and DWFx files with pictures many times smaller.** Revit writes a picture on a sheet with
+  all of its pixels, however small it stands there: a logo 16 cm wide can carry 17,000 pixels across. *Optimize* in the
+  [Exports Manager](#using-the-exports-manager)'s DWF options kept every one, and never reached the pictures inside DWF
+  files. Now each picture keeps what its size on the sheet can show, 300 dots per inch; photos and scans become
+  high-quality JPEGs, while logos and line work stay lossless; and fonts that Revit writes twice are kept once. Lines
+  and text stay as Revit wrote them. Eight sheets with photos, scans and logos went from 38 MB to 7.8 MB.
+- **Combined files follow the list.** The pages of a combined DWF, DWFx or PDF now stand in the order the Exports
+  Manager lists them, whichever column it is sorted by. Before, a DWF's pages stood in the order the sheets were made in
+  the model, and a PDF's in the order their rows were clicked. Separate files are exported in the list's order too.
 
 ## 2.9.7
 
@@ -718,6 +731,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.8 | Sumer Alhussein |
 | 2.9.7 | Sumer Alhussein |
 | 2.9.6 | Sumer Alhussein |
 | 2.9.5 | Sumer Alhussein, Ghanem Ghanem |
