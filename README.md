@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.8-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.9-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -285,11 +285,12 @@ The tools are grouped the way they appear in the ribbon.
    sheet.
 5. **Annotating** — ask in a few words ("add dimensions to this plan", "dimension this section", "حط قياسات على
    البلان") and Silk annotates the whole drawing as such a view needs, in one change; asked again, it adds only what
-   is missing. Silk dimensions, tags, notes, keynotes and details plans, sections, elevations and details as your
-   project does: it reads how your views are annotated (text and tag types, dimension rows, where labels stand), places
-   one item at a time, looks at it and fixes it, then proposes the whole drawing as one change. It checks a view's
-   annotation (labels that overlap, strings that cross, notes whose words differ from what they point at) and fixes
-   what it finds, makes presentation drawings in a copy of a view, and lays out and dresses sheets.
+   is missing. A plan with curved or angled walls is dimensioned along its walls, and grids whichever way they run,
+   each string with its total. Silk dimensions, tags, notes, keynotes and details plans, sections, elevations and
+   details as your project does: it reads how your views are annotated (text and tag types, dimension rows, where
+   labels stand), places one item at a time, looks at it and fixes it, then proposes the whole drawing as one change.
+   It checks a view's annotation (labels that overlap, strings that cross, notes whose words differ from what they
+   point at) and fixes what it finds, makes presentation drawings in a copy of a view, and lays out and dresses sheets.
 6. **Views and cameras** — ask for a side of the building in a 3D view ("the left elevation", "from the southwest")
    and Silk frames it there in one step. It copies a view's state to other views, all of it or some parts (the camera,
    crop, view range, Visibility/Graphics, filters, display, template), makes and changes view templates, and changes
@@ -356,6 +357,27 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.9
+
+- **[Silk](#using-silk) dimensions plans with curved and angled walls along their walls.** "Add dimensions to this plan"
+  used to take every building for a rectangle. Now each wall gets one string beside it, at its own angle, through all
+  the doors, openings, walls and columns that stand on it, and in the row beyond it its length from end to end, so
+  nobody has to add it up. Curved walls get their arc lengths and their radius, columns on a circle the angles between
+  them. Then come the clear distances between the parts of the building, one angle for each part that is turned, and the
+  width and depth over all. No distance is given twice, what would not read at the plan's scale is left out, and asked
+  again Silk adds only what is missing. The walls of a plan of mostly straight ones are dimensioned as before.
+- **Grids are dimensioned whichever way they run**: side by side at any angle, out from a center, or in arcs around it,
+  each row with its total. "Add dimensions" brings them with a plan's walls, and "dimension the grids" brings them
+  alone.
+- **Round columns are no longer dimensioned as curved walls** inside rooms, and a curved wall in a room gives its radius
+  under its length.
+- **Silk's dimensions leave the plan's own lines alone.** Where a string has no wall face to measure from, it measures a
+  short hidden line. Such lines could move a detail line of the drawing that ended right there, and they printed as gray
+  dashes. Now they stand clear of the drawing's lines, as specks under the dimension's own ticks. Plans that Silk
+  dimensioned before keep their dashes until those dimensions are made again.
+- Small dimensions side by side, as a wall's 10 beside a 47, no longer read as one number, and the checks of a view's
+  annotation see dimensions at an angle and along arcs as they are drawn.
 
 ## 2.9.8
 
@@ -731,6 +753,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.9 | Sumer Alhussein |
 | 2.9.8 | Sumer Alhussein |
 | 2.9.7 | Sumer Alhussein |
 | 2.9.6 | Sumer Alhussein |
