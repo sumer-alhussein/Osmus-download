@@ -104,7 +104,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.9-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.10-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -163,7 +163,7 @@ The tools are grouped the way they appear in the ribbon.
 | | Tool | What it does | How to use |
 |---|---|---|---|
 | <img src="docs/images/tools/Import_SheetsExcel.png" width="56" /> | **Sheets to Excel** | Saves the Excel template used to create or rename sheets (`Number`, `Name` columns). | Click, choose a folder → `Import sheets.xlsx` is created. **Shift + click** fills it with the sheets already in the model, so you can rename them. |
-| <img src="docs/images/tools/Import_CreateSheets.png" width="56" /> | **Create/Update Sheets** | Creates the sheets listed in the template; sheet numbers that already exist get the name from the template instead. Rows whose number or name has a character Revit does not allow are skipped and listed. | Fill the template, click, pick the file, then pick the title block type for the new sheets. |
+| <img src="docs/images/tools/Import_CreateSheets.png" width="56" /> | **Create/Update Sheets** | Creates the sheets listed in the template; sheet numbers that already exist get the name from the template instead. Of sheets that share a number, in different sheet collections (Revit 2025 and later), the open one is renamed, or the only one whose name the template does not list; otherwise the row is skipped and the sheets are named. Rows whose number or name has a character Revit does not allow are skipped and listed. | Fill the template, click, pick the file, then pick the title block type for the new sheets. |
 | <img src="docs/images/tools/Revision_BulkRev.png" width="56" /> | **Bulk Revision** | Adds one revision to many sheets at once (sheets that already carry it are skipped). | Click, choose the revision, tick the sheets, *Select*. **Shift + click** removes the revision from the ticked sheets instead. |
 | <img src="docs/images/tools/Revision_RevSet.png" width="56" /> | **Sheet Set by Revision** | Creates a sheet set (for printing/exporting) holding every sheet that carries the chosen revision. | Click, choose the revision. An existing set with that name is deleted and re-created. |
 | <img src="docs/images/tools/Sheets_SheetScaleParameter.png" width="56" /> | **Sheet Scale Parameter** | Copies each sheet's *Scale* into a parameter, so it can be scheduled or shown in title blocks: a Text parameter receives it as Revit shows it (e.g. `1 : 100`), a Number or Integer parameter its number (`100`). | Create a Text (or Number) parameter bound to *Sheets* (project or shared) first. Click: every sheet is selected — refine with `Ctrl + click`, `Shift + click` or the search box — choose the parameter on the left (each shows whether it is shared or a project parameter, and its type), *Copy Scale*. |
@@ -249,6 +249,8 @@ The tools are grouped the way they appear in the ribbon.
    format and status, a progress ring with the percentage, the start time, the elapsed time and an estimate of the
    time left. A file that could not be written (for example a PDF that is still open in a viewer) is marked as
    failed with the reason: close the file and click **Retry** on that row, or **Retry failed** for all of them.
+   Revit 2027 writes no PDF while it still works out the colors of a plan in the background: the export then starts
+   as soon as Revit is done, and a balloon says so when that takes longer than a moment.
    **Cancel** stops after the current file; **Resume** picks up the remaining ones. **Open export folder** opens
    the destination and **Open log** the log of the run (`%TEMP%\Osmus\Logs`), handy when reporting a problem.
 
@@ -307,7 +309,8 @@ The tools are grouped the way they appear in the ribbon.
 8. **Building** — Silk reads the building as an architect does (walls by role and type, the rooms on each side,
    openings, curtain walls, floors and roofs) and checks the walls with a fix for each finding. It builds walls, doors
    and windows, curtain walls, floors, ceilings and roofs from a prompt, with your project's usual types, and traces a
-   plan picture or PDF you place in a floor plan into walls and openings ready to build.
+   plan picture or PDF you place in a floor plan into walls and openings ready to build. A door or window that gets
+   another size keeps its family, its fire rating and its materials.
 9. **Timers** — ask Silk to run a saved workflow, its own steps (an export to PDF, a check) or a request later or on a
    schedule (every day, weekday, week or few hours). A timer is approved like any change and runs while Revit has the
    project open; a change it makes to the model still waits for your approval. The pane's *Timers* tab lists, pauses,
@@ -357,6 +360,33 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.10
+
+- **Sheets that share a number are no longer mixed up.** In Revit 2025 and later, sheets in different sheet collections
+  can have the same number. [Silk](#using-silk) took the first one it found, so a view could land on the wrong A101, and
+  **Create/Update Sheets** renamed the last one. Now the sheet you have open is the one meant. Where that does not
+  settle it, nothing is changed, and you see each of them with its collection and its ID. Silk's list of sheets says
+  which collection each is in.
+- **PDF exports in Revit 2027 wait until Revit is ready.** Revit 2027 refuses every PDF while it still works out the
+  colors of a plan in the background, so an export right after such a plan was opened failed, and *Retry failed* failed
+  again. Now the [Exports Manager](#using-the-exports-manager) and Silk, its timers included, write the PDFs as soon as
+  Revit is done.
+- **Silk works faster.** Until now, much of its code was released without the compiler's optimizations. The dimensions of
+  a small plan with curved and angled walls took 7 seconds in Revit 2024 and 12 in later versions; now they take 4 and 3.
+  A large plan of straight walls takes 13 to 36% less time, and the walls in a picture or PDF of a plan are found in a
+  third of the time in Revit 2024 and in a fifth in later versions. On large plans, more room names can make way for the
+  dimensions.
+- **A door or window that gets another size stays the door it is.** Asked to make doors 42" wide, Silk gave them the
+  first type of that size it found, also from another family: a 90-minute door could come out unrated. Now each keeps
+  its family, its fire rating, its materials and everything else of its type, also where the family works out its size
+  with formulas, as Autodesk's German doors and windows do. A new door or window asked for by its size comes in the
+  family your project uses most, where it has that size.
+- Asked to move viewports that a saved position holds (Revit 2026 and later), Silk moves the others and says which ones
+  stayed, which position holds them and how to free them. It can also clear a setting that names another element, such
+  as a view's scope box or a viewport's saved position.
+- An edit that names its own units is done in them, flipping a door shows in the preview what flips, Revit's *Redo*
+  brings a change back in Silk's activity, and Silk no longer says it proposed a change when it did not.
 
 ## 2.9.9
 
@@ -753,6 +783,7 @@ With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code)
 
 | Release | Contributors |
 |---|---|
+| 2.9.10 | Sumer Alhussein |
 | 2.9.9 | Sumer Alhussein |
 | 2.9.8 | Sumer Alhussein |
 | 2.9.7 | Sumer Alhussein |
