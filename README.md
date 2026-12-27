@@ -26,10 +26,11 @@ productivity tools for BIM managers, architects and engineers:
 - **Session helpers** — colour view tabs per document, switch the UI theme, and a *Warden* that double-checks risky commands.
 - **Exports Manager** — batch export sheets and views to **PDF, DWG and DWF/DWFx** with saved profiles and custom file naming rules,
   and an export monitor to follow every file, cancel, and retry the ones that failed.
-- **Silk** (Revit 2024 to 2027) — an assistant for Revit, in plain words, with a Silk plan on
-  [osmus.app](https://osmus.app): it reads the model, acts on what you see, and proposes changes that wait for your
-  approval. From 2.8.0 it is an add-in of its own, in the same releases, that you install when you want it: its *Silk*
-  panel sits last on the *Osmus* tab (see [Silk](#silk)).
+- **Silk** (Revit 2024 to 2027) — an assistant for Revit, in plain words, that you sign in to with an
+  [osmus.app](https://osmus.app) account ([osmus.app/pricing](https://osmus.app/pricing) says what an account includes):
+  it reads the model, acts on what you see, and proposes changes that wait for your approval. From 2.8.0 it is an add-in
+  of its own, in the same releases, that you install when you want it: its *Silk* panel sits last on the *Osmus* tab
+  (see [Silk](#silk)).
 - **Automatic updates** — new versions are downloaded in the background and installed when Revit closes (a copy from
   the Autodesk Marketplace is updated there).
 
@@ -267,10 +268,11 @@ The tools are grouped the way they appear in the ribbon.
 
 ### Using Silk
 
-1. **Sign in** — click *Sign in* at the top of the pane and type your email on osmus.app's page, with an account that
-   has a Silk plan (an account's first sign-in starts a free 14-day trial of Silk Max, with no card needed): Silk
-   connects by itself. The prompt box then uses your plan's model, with no key of your own. Agree, in the pane's
-   settings, to send your requests to it (see the [privacy policy](PRIVACY.md) for what is sent, and where).
+1. **Sign in** — click *Sign in* at the top of the pane and type your email on osmus.app's page: Silk connects by
+   itself. An account's first sign-in starts a free 14-day trial, with no card needed, and
+   [osmus.app/pricing](https://osmus.app/pricing) says what an account includes. The prompt box then uses the model that
+   osmus.app provides, with no key of your own. Agree, in the pane's settings, to send your requests to it (see the
+   [privacy policy](PRIVACY.md) for what is sent, and where).
 2. **Ask** — type what you want in English or Arabic, in a model you can try things in (a copy, at first). The prompt
    box keeps your requests in sessions, for each project: pick a conversation up again in *Sessions*, pin it, or start
    a *New session*. A request carries the last exchanges of its session, so you can ask a follow-up question.
@@ -356,7 +358,8 @@ In Arabic: `كم عدد الأبواب في النموذج؟` (how many doors ar
 
 Silk does not get every request right yet: read what it would change before you apply it.
 
-With the Max plan or the trial, connect AI apps (Claude, Codex, Cursor, VS Code) to Silk from its settings: see
+Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS Code) to it from its settings
+([osmus.app/pricing](https://osmus.app/pricing) says what an account includes): see
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
