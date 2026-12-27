@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 18, 2026 (Osmus and Silk 2.9.5, for osmus.app's new sign-in)*
+*Last updated: December 27, 2026 (for what osmus.app receives when AI apps use Silk)*
 
 Osmus and Silk are add-ins for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"); Silk installs on its own,
 beside Osmus or without it. This policy explains what information they handle, where it goes and why; where it says
@@ -34,8 +34,9 @@ or so while Revit runs.
   this installation, which names no one.
 - Once you use Silk, what is added to its activity log and to the sessions of its prompt box: your requests, Silk's
   answers and steps (the tools called, what they read of your model, such as element IDs, names, types and parameter
-  values, and what they changed or why they failed), the changes it proposed and what you decided, and your ratings
-  with their reasons and notes.
+  values, and what they changed or why they failed), the changes it proposed and what you decided, and your ratings with
+  their reasons and notes. The log also holds what AI apps do with Silk's tools (MCP): the app's name and version, the
+  tools it calls, what it sends to them, and the start of Silk's answers.
 
 **What is taken out first**
 
@@ -116,10 +117,10 @@ Osmus from the Autodesk App Store, Autodesk handles that download under its own 
 ## Silk
 
 Silk is an add-in of its own for Revit 2024 to 2027 that you install when you want it, and works once you sign in to
-osmus.app in its pane with an account that has a Silk plan. Signing in opens osmus.app's page in your browser, where you sign in
-with your email; this computer then keeps its sign-in and a license from osmus.app, encrypted for your Windows user, and Silk
-renews them with osmus.app while Revit runs. osmus.app's [privacy policy](https://osmus.app/privacy) says what
-osmus.app keeps of your account, your plan and this computer.
+osmus.app in its pane; osmus.app/pricing says what an account includes. Signing in opens osmus.app's page in your
+browser, where you sign in with your email; this computer then keeps its sign-in and a license from osmus.app, encrypted
+for your Windows user, and Silk renews them with osmus.app while Revit runs. osmus.app's
+[privacy policy](https://osmus.app/privacy) says what osmus.app keeps of your account, your plan and this computer.
 
 The prompt box sends nothing until you agree, in the pane's settings, to send what is listed below. While your plan's
 model works on your requests, Silk sends it to osmus.app, which passes it to the AI model service that answers for your
@@ -171,12 +172,16 @@ outside the European Union, to countries the European Commission has not found t
 Union does, so Silk sends it only with your consent. You can withdraw your consent or sign out of osmus.app in the
 pane's settings at any time, or uninstall Silk.
 
-With the Max plan, and for Osmus testers, Silk also lets AI apps on the same computer use it (through the Model Context
-Protocol), over a connection that only your Windows user can open; it is not available to other accounts. Silk's
-settings can connect it to these apps for you: *Connect* adds Silk to the app's configuration file and keeps a copy of
-the file as it was. Silk's tools answer these apps as they answer the prompt box's model, including the reasons you
-give when you discard or revise a change; the apps and their services handle it under their own terms. osmus.app
-receives only the counts of the previews they make, as above.
+Where your osmus.app account includes it, and for Osmus testers, Silk also lets AI apps on the same computer use it
+(through the Model Context Protocol), over a connection that only your Windows user can open. Silk's settings can
+connect it to these apps for you: *Connect* adds Silk to the app's configuration file and keeps a copy of the file as it
+was. Silk's tools answer these apps as they answer the prompt box's model, including the reasons you give when you
+discard or revise a change; the apps and their services handle it under their own terms. Silk does not see your
+conversation with these apps, only what they pass on when they call one of its tools, which can include your request in
+your own words. osmus.app receives the counts of the changes they propose and of what became of them, as above. While
+you share analytics, it also receives what Silk's activity log keeps of their work, as [Analytics](#analytics) says: the
+app's name and version, the tools it calls and what it sends to them, the start of each answer (up to 1,500 characters)
+or the error, the changes it proposed and what you decided, and your ratings.
 
 Silk keeps a log of its activity on your computer, in `%LocalAppData%\Osmus\Silk\logs`, to find and fix problems: your
 requests and Silk's steps (the tools called, what they read, in part, and what they changed or why they failed), the
