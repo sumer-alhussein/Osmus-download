@@ -1,5 +1,5 @@
 END USER LICENSE AGREEMENT (EULA) FOR SILK
-Last updated: December 14, 2026 (Silk 2.9.2)
+Last updated: December 29, 2026 (Silk 2.9.11)
 Copyright (c) 2025-2026 Sumer Alhussein. All rights reserved.
 
 This agreement is between you (the person, or the organization, that installs or uses Silk) and Sumer Alhussein, who
@@ -26,8 +26,8 @@ You may not:
   plan's seats beyond what the plan allows.
 
 3. OSMUS.APP AND PAID FEATURES
-Silk needs an account on osmus.app with a plan that includes it, such as its free trial. Accounts, plans, trials, their
-prices, payments, renewals, cancellations and refunds are governed by the osmus.app Terms of Service
+Silk needs an account on osmus.app, and https://osmus.app/pricing says what an account includes. Accounts, plans,
+trials, their prices, payments, renewals, cancellations and refunds are governed by the osmus.app Terms of Service
 (https://osmus.app/terms), which prevail over this agreement for them. The developer may introduce, change or end paid
 features, plans and trials, and Silk's features may change from one version to the next.
 
