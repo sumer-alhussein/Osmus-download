@@ -78,7 +78,7 @@ it:
 | `silk_model` | Describes the model open in Revit |
 | `silk_session`, `silk_find`, `silk_element` and the other context tools | Read where you are in Revit and what the model holds |
 | `silk_select`, `silk_open_view`, `silk_navigate`, `silk_isolate` | Act at once on what you see: select, open a view, zoom, isolate |
-| `silk_change` | Prepare direct edits of the model, which wait for you in the Silk pane |
+| `silk_change` | Prepare direct edits of the model, new names for types and families among them, which wait for you in the Silk pane |
 | `silk_draw` | Prepare filled and masking regions and detail lines in a view, which wait for you in the Silk pane |
 | `silk_annotate`, `silk_note`, `silk_present` | Prepare dimensions, tags, notes and keynotes, presentation drawings and sheets, which wait for you in the Silk pane |
 | `silk_style`, `silk_camera` | Prepare view styles and templates, and cameras, which wait for you in the Silk pane |
@@ -110,7 +110,7 @@ Silk's server talks to the Revit that started last. To choose another one, add i
 | Your AI app reports | What to do |
 |---|---|
 | *No Revit with Silk is running* | Start Revit (2024 to 2027) with Silk installed and open a project. |
-| *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane (*Sign in*, at its top). If Silk is signed in already, go by [osmus.app/pricing](https://osmus.app/pricing) for what an account includes, not by the plan this message names. Osmus testers: sign Revit in with your test account, then restart Revit. |
+| *Silk's MCP tools need this computer signed in to osmus.app*, or, up to Silk 2.9.10, *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane (*Sign in*, at its top). If Silk is signed in already, go by [osmus.app/pricing](https://osmus.app/pricing) for what an account includes, not by the plan the older message names. Osmus testers: sign Revit in with your test account, then restart Revit. |
 | *Revit did not answer within 5 minutes* | Revit is busy, or waiting in a dialog: answer the dialog, then ask again. |
 
 ## Updates

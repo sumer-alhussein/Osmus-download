@@ -105,7 +105,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.10-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.9.11-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -238,7 +238,9 @@ The tools are grouped the way they appear in the ribbon.
    `Shift + click` to refine, or the search box to filter.
 5. **Custom file name** — click the pencil next to the *file name* box to build the naming rule from sheet/view
    parameters, project information and date/user values, each with a prefix, suffix and separator. Sheets and views
-   have separate rules; the defaults are `<Sheet Number> - <Sheet Name>` and `<View Name>`.
+   have separate rules; the defaults are `<Sheet Number> - <Sheet Name>` and `<View Name>`. Sheets or views whose
+   names come out the same get a file each, as in `Level 1.pdf` and `Level 1 (2).pdf`, and the export's log says which
+   is which.
 6. **Export PDF / DWF / DWG / Image** — switch each format on or off and open its options (paper, zoom, colours,
    raster quality, *Combine into a single file*, DWG export setup, xrefs…). *Combine into a single file* gives one
    PDF and one DWF or DWFx for all the selected sheets and views, named after the project, its pages in the order of
@@ -304,6 +306,8 @@ The tools are grouped the way they appear in the ribbon.
    30° down"), at eye height with your project's lens and template, and says why something does not show in a view.
 7. **Numbering, patterns and schedules** — Silk renumbers anything in one request (doors clockwise from the entrance,
    rooms per level, sheets, grids), in your format (D-101, 101A, 201-05), and refuses a number another element holds.
+   It renames types and families together, to metric names or your office's style, once you have seen the old and new
+   names.
    It places copies in a line, a grid, a circle or along a path (chairs around a table, a tree every 8 m), lines up and
    spaces elements, and randomizes values, types, colors and offsets in exact shares, with a seed that gives the same
    mix again. It makes and changes schedules of any kind, with their fields, filters, sorting, grouping and totals, and
@@ -363,6 +367,28 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.9.11
+
+- **The [Exports Manager](#using-the-exports-manager) writes a file for every sheet and view.** Two of them with the
+  same file name went into one file, the last over the others, and the monitor counted them all as exported. That is so
+  for a floor plan and a ceiling plan that are both named Level 1, and for sheets of different collections with the same
+  number and name. Now each gets its own file, as in *Level 1.pdf* and *Level 1 (2).pdf*. The same ones get the same
+  names when you export again, and the export's log says which file is which. Files of earlier exports are still replaced.
+- **A profile picked in the [Exports Manager](#using-the-exports-manager) brings its own list.** While the list showed
+  views, a profile saved with *Sheets* or *Sheets List* left it on views. With *Auto-save profile on Export*, the next
+  export then saved the wrong list into the profile. Now the list changes to the one the profile was saved with.
+- **[Silk](#using-silk) can rename types and families.** Ask for metric names, or for names in your office's style: Silk
+  renames door, window, wall and floor types, title blocks and other families together, in one change. You see the old
+  and new names before you approve them, and one Undo brings the old names back. When a name is blank, taken already, or
+  has a character Revit does not allow, nothing is renamed, and Silk says which type or family it is about.
+- **The [analytics](#analytics) no longer miss a colleague's name inside a text.** In a workshared model, Osmus and Silk
+  share a code in place of the Revit user names of the people who own elements. That worked only for a name that stood on
+  its own: one inside a text could be shared as it was, in an error such as "owned by jane.smith", in an answer of Silk's
+  tools, or in a session of the prompt box. Now it is replaced there too.
+- **Silk asks you to sign in, and names no plan.** Its sign-in card, the library's buttons and the answer an AI app gets
+  say what Silk needs, this computer signed in to osmus.app, and that [osmus.app/pricing](https://osmus.app/pricing) says
+  what an account includes.
 
 ## 2.9.10
 
@@ -786,6 +812,7 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 
 | Release | Contributors |
 |---|---|
+| 2.9.11 | Sumer Alhussein |
 | 2.9.10 | Sumer Alhussein |
 | 2.9.9 | Sumer Alhussein |
 | 2.9.8 | Sumer Alhussein |
