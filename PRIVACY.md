@@ -1,6 +1,6 @@
 # Osmus Privacy Policy
 
-*Last updated: December 27, 2026 (for what osmus.app receives when AI apps use Silk)*
+*Last updated: December 29, 2026 (for the comments of a marked-up PDF you attach in Silk)*
 
 Osmus and Silk are add-ins for Autodesk® Revit® developed by Sumer Alhussein ("we", "us"); Silk installs on its own,
 beside Osmus or without it. This policy explains what information they handle, where it goes and why; where it says
@@ -46,7 +46,8 @@ own elements in a workshared model, and email addresses with codes, and takes ou
 token. The codes are made with a key that never leaves your computer, so they cannot be turned back into the names:
 they only tell one project or file from another. Pictures and API keys are never sent, and osmus.app looks for keys
 again when it receives the data. What your model holds can still be in Silk's logs: the names and values Silk read, and
-the text of your requests.
+the text of your requests. Of requests about a marked-up PDF, and of what follows them in the same session, only numbers
+are shared: which tools ran, when, how long they took and how they ended, none of the words.
 
 **Why**: to find and fix errors, to learn which tools are used and how well Silk answers, and to make Osmus better. We
 use the analytics only for that: we never use them to train AI models, never give them to AI services to train theirs,
@@ -92,7 +93,9 @@ Osmus saves these files on your computer:
   decided and your ratings, kept 90 days or the newest 200 of a project; *Keep sessions on this computer* turns them
   off and *Clear sessions…* deletes them, in the pane's settings), its timers (their names, what they run and when,
   with their last runs, in `timers.json`, kept until you remove them in the pane's *Timers* tab) and its pane's browser
-  data in `%LocalAppData%\Osmus\Silk`, and the graphs you open in Dynamo in `Documents\Silk`.
+  data in `%LocalAppData%\Osmus\Silk`, and the graphs you open in Dynamo in `Documents\Silk`. Of a marked-up PDF you
+  attach, Silk keeps no copy: a session keeps the file's name, and sessions and the activity log keep what Silk read of
+  its comments, without the reviewers' names.
 
 Uninstalling Osmus removes the add-in; you can delete these folders by hand.
 
@@ -125,9 +128,9 @@ for your Windows user, and Silk renews them with osmus.app while Revit runs. osm
 The prompt box sends nothing until you agree, in the pane's settings, to send what is listed below. While your plan's
 model works on your requests, Silk sends it to osmus.app, which passes it to the AI model service that answers for your
 plan and does not keep it. We choose these services and may change which one answers which plan, so this policy says
-where they are rather than who they are: the ones osmus.app uses are in China and Singapore. Write to support@osmus.app
-for their names; we give them to anyone who asks. Before we add a service in another country, we update this policy and
-the prompt box asks for your consent again.
+where they are rather than who they are: the ones osmus.app uses are in Singapore. Write to support@osmus.app for their
+names; we give them to anyone who asks. Before we add a service in another country, we update this policy and the prompt
+box asks for your consent again.
 
 What Silk sends:
 
@@ -150,6 +153,10 @@ What Silk sends:
 - where things are: the points, lines, bounding boxes and sizes of elements, views' crops and section boxes, what is on
   screen and where a 3D view's camera is, where links are placed, the shapes and coordinates Silk draws, and the walls
   and openings it traces from a picture or PDF placed in a plan;
+- the comments of a marked-up PDF you attach: their words, kinds, colors, dates, statuses and replies as the reviewers
+  wrote them, the drawing's words at and beside them, and which sheet, view and elements each points at, with what
+  changed there since the PDF. The reviewers' names go as codes (Reviewer 1), but a name written in a comment or on the
+  drawing goes as it is. The PDF, its file name and pictures of its pages stay on your computer;
 - in a workshared model, the Revit user names of the people who own elements and worksets (a local copy's name often
   holds yours);
 - what the changes and graphs it previews would do, which can include what a graph reads from a file, and the files
@@ -168,7 +175,7 @@ on *Apply changes without approval* under the prompt box, Silk applies each chan
 one step that Revit's *Undo* takes back; files to write and graphs that act outside the model still wait for you.
 
 Each AI model service handles what it receives under its terms with osmus.app. Sending a request to them transfers it
-outside the European Union, to countries the European Commission has not found to protect personal data as the European
+outside the European Union, to a country the European Commission has not found to protect personal data as the European
 Union does, so Silk sends it only with your consent. You can withdraw your consent or sign out of osmus.app in the
 pane's settings at any time, or uninstall Silk.
 
@@ -209,7 +216,7 @@ sessions…*) in the pane's settings at any time.
 | --- | --- | --- |
 | osmus.app (us), on Railway's servers | Analytics, and Silk's sign-in, license, requests and counts | The European Union (the Netherlands) |
 | Cloudflare | Delivers and protects osmus.app's traffic | Cloudflare's network, near you |
-| AI model services | Silk's requests, for your plan | China and Singapore (their names on request) |
+| AI model services | Silk's requests, for your plan | Singapore (their names on request) |
 | GitHub | Update checks and downloads | Under the GitHub Privacy Statement |
 
 ## How long we keep it
