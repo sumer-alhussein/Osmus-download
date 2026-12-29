@@ -105,7 +105,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.9.11-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.10.0-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -220,9 +220,9 @@ The tools are grouped the way they appear in the ribbon.
 ## Export
 | | Tool | What it does | How to use |
 |---|---|---|---|
-| <img src="docs/images/tools/Export_Schedule.png" width="56" /> | **Schedule to Excel** | Exports the schedule shown in the active view to an Excel file. | Open a schedule view, click, choose a folder → `Export schedule.xlsx`. |
+| <img src="docs/images/tools/Export_Schedule.png" width="56" /> | **Schedule to Excel** | Exports the schedule shown in the active view to an Excel file. While Revit still calculates the flows it shows, it waits. | Open a schedule view, click, choose a folder → `Export schedule.xlsx`. |
 | <img src="docs/images/tools/Dev_ExportsManager.png" width="56" /> | **Exports Manager** | Exports sheets and views to **PDF**, **DWG**, **DWF/DWFx** and **images** in one go, with saved profiles, per-format options and custom file names. The sheet list's *Size* column gives each sheet's paper (A1, ARCH D, …) with a small portrait or landscape mark. | See below. |
-| <img src="docs/images/tools/Export_QuickImage.png" width="56" /> | **Quick Image** | Exports the active view (a plan, a section, a 3D view, a sheet…) as an image in one click, with the defaults of Revit's *Export Image* until you change them. It never replaces an earlier image: a second one of a view is named "name (2)". | Click to save the image in your Downloads folder. Its slide-out, **Quick Image Settings**, sets the folder, the export range (the current window or its visible portion) and the image options. |
+| <img src="docs/images/tools/Export_QuickImage.png" width="56" /> | **Quick Image** | Exports the active view (a plan, a section, a 3D view, a sheet…) as an image in one click, with the defaults of Revit's *Export Image* until you change them. It never replaces an earlier image: a second one of a view is named "name (2)". It waits for the colors of a colored plan, as the Exports Manager does. | Click to save the image in your Downloads folder. Its slide-out, **Quick Image Settings**, sets the folder, the export range (the current window or its visible portion) and the image options. |
 
 ### Using the Exports Manager
 
@@ -252,8 +252,9 @@ The tools are grouped the way they appear in the ribbon.
    format and status, a progress ring with the percentage, the start time, the elapsed time and an estimate of the
    time left. A file that could not be written (for example a PDF that is still open in a viewer) is marked as
    failed with the reason: close the file and click **Retry** on that row, or **Retry failed** for all of them.
-   Revit 2027 writes no PDF while it still works out the colors of a plan in the background: the export then starts
-   as soon as Revit is done, and a balloon says so when that takes longer than a moment.
+   While Revit still works out the colors of a plan in the background, or the flows it shows, the export waits, so a
+   colored plan keeps its colors. It starts as soon as Revit is done, and a balloon says so when that takes longer
+   than a moment.
    **Cancel** stops after the current file; **Resume** picks up the remaining ones. **Open export folder** opens
    the destination and **Open log** the log of the run (`%TEMP%\Osmus\Logs`), handy when reporting a problem.
 
@@ -317,22 +318,30 @@ The tools are grouped the way they appear in the ribbon.
    and windows, curtain walls, floors, ceilings and roofs from a prompt, with your project's usual types, and traces a
    plan picture or PDF you place in a floor plan into walls and openings ready to build. A door or window that gets
    another size keeps its family, its fire rating and its materials.
-9. **Timers** — ask Silk to run a saved workflow, its own steps (an export to PDF, a check) or a request later or on a
+9. **Marked-up PDFs** — attach a PDF of your sheets that a reviewer has commented on, with the paper clip in the prompt
+   box, and ask for a comment ("do number 4", "the next one"). Silk finds the sheet, the view and the element that the
+   comment points at, and proposes the change with the reviewer's words beside it. Each comment is a change of its own
+   that you approve, with an Undo of its own. Where a comment leaves something open, Silk asks, and it says when the
+   drawing changed since the PDF was made. At the end, ask for the revision clouds and for the list of what became of
+   each comment. This is a first version: a request carries out one comment, what was done is known until you close
+   Revit, and it has not been tested on PDFs marked up in Bluebeam, Acrobat or Foxit yet. The PDF stays on your
+   computer; the words of its comments go to the AI model (see the [privacy policy](PRIVACY.md)).
+10. **Timers** — ask Silk to run a saved workflow, its own steps (an export to PDF, a check) or a request later or on a
    schedule (every day, weekday, week or few hours). A timer is approved like any change and runs while Revit has the
    project open; a change it makes to the model still waits for your approval. The pane's *Timers* tab lists, pauses,
    runs and removes them.
-10. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
+11. **Viewer** — each step of a request opens what it read, as a table or a chart. Drag the bar above the viewer to give
    it or the activity more room. The tries of one graph are versions in one tab, and *Run again* runs a graph again.
    Paths and commands in an answer have a *Copy* button. An answer with values for several items (counts, areas) shows
    them as a table whose *Copy* button pastes into Excel or Word, and Silk offers to create a schedule of them in
    Revit, which you approve like any change.
-11. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`) with their Player
+12. **Library** — save the graphs you want to run again, and import your own Dynamo graphs (`.dyn`) with their Player
    inputs. Every workflow and block has *Run*, which asks for its inputs as Dynamo Player does (text, numbers, sliders,
    files and folders, dropdowns of the model's levels, categories, types or views, and Revit's selection), and *Use in
    a request*, which starts a request that names it. *Inputs…* turns a saved item's fixed values into inputs. Silk runs
    a graph it cannot read node by node as it is, after you approve. Remove, retire and restore workflows and blocks in
    the pane, with *Undo*; saving a workflow pins the versions of the blocks it uses.
-12. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
+13. **Activity log** — Silk keeps a log of what it does on your computer, to find and fix problems; while you share
    [analytics](#analytics), what is added to it goes to osmus.app without paths or names. To report a problem, click
    *Save as zip…* in the pane's settings and attach the zip to your email or issue. *Clear…* deletes the log, and a
    setting turns it off (see the [privacy policy](PRIVACY.md)).
@@ -354,6 +363,7 @@ Requests to try:
 | `Why do the doors not show in this view?` | `Make a camera of the lobby from its door.` |
 | `Check the walls on Level 1.` | `Renumber the doors on Level 1 clockwise from the main entrance, D-101, D-102, ...` |
 | `Describe the exterior walls of Level 1 and their layers.` | `Put 8 chairs around the table, facing it.` |
+| `Which comments does the attached PDF have?` | `Do comment number 4 of the attached PDF.` |
 | `Which timers does this project have?` | `Make a door schedule with Mark, Type, Width and Height, with a count per type, and put it on A601.` |
 | | `Every weekday at 17:00, export A601 to PDF.` |
 
@@ -367,6 +377,41 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.10.0
+
+- **Colored plans are exported with their colors.** When rooms change on a plan that is colored by them, Revit works the
+  colors out again in the background. Exported in that moment, the plan was refused, and its sheet could come out with a
+  hatch over the changed rooms and "Calculating..." in the legend, without a word. Now the
+  [Exports Manager](#using-the-exports-manager), **Quick Image** and Silk's exports wait until Revit is done, which
+  seldom takes longer than a moment; when it does, they say so. They wait for the flows of ducts and pipes too, as does
+  **Schedule to Excel**.
+- **[Silk](#using-silk) carries out the comments of a marked-up PDF.** Attach a PDF of your sheets with the paper clip
+  and ask for a comment: "do number 4", or "the next one". Silk finds the sheet, the view and the element that the
+  comment points at, and proposes the change with the reviewer's words beside it. Each comment is a change of its own
+  that you approve, with an Undo of its own. Where a comment leaves something open, Silk asks. Then it draws the revision
+  clouds, and lists what became of each comment. PDFs from Revit work, also saved again by another program, printed, or
+  scanned with their words. When the drawing changed since the PDF was made, Silk says so.
+- This is a first version of it. A request carries out one comment. What was done is known until you close Revit, so
+  have the clouds drawn and the list made before that. The next day, attach the PDF again and go on with the number you
+  stopped at. It has not been tested on PDFs marked up in Bluebeam, Acrobat or Foxit yet: please tell us how it does on
+  yours.
+- AI apps can work through the comments too (`silk_redlines`, see [Silk and AI apps](docs/silk-mcp.md)), once you have
+  attached the PDF in Silk's pane.
+- **When Silk moves things, it says what stayed.** Revit leaves some elements where they are without a word: a wall
+  between two others, moved along its own line; a door, moved out of its wall; a table, moved up from its level. Others
+  go only part of the way: a door moved aslant goes along its wall. Silk said that it had moved them. Now it says which
+  ones did not move, or not all the way, and why, and proposes nothing when none of them moved. So it does when it lines
+  things up or spaces them evenly.
+- **Silk moves text, tags, dimensions, images, scope boxes and linked models.** Asked to move, turn or line up nothing
+  else, it said that nothing would change, and proposed nothing. Now the preview says where each stood and where it will
+  stand.
+- Asked for copies of a door or window in places across its wall, Silk no longer puts them all on top of the first one:
+  it says that no copy can go there.
+- **Silk asks you once more to agree to what it sends**, as the comments of a PDF you attach go to the AI model. The
+  reviewers' names go as codes, but a name written in a comment or on the drawing goes as it is. The PDF itself and its
+  file name stay on your computer. The [privacy policy](PRIVACY.md) says so too, and that Silk's AI models now run in
+  Singapore only.
 
 ## 2.9.11
 
@@ -812,6 +857,7 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 
 | Release | Contributors |
 |---|---|
+| 2.10.0 | Sumer Alhussein |
 | 2.9.11 | Sumer Alhussein |
 | 2.9.10 | Sumer Alhussein |
 | 2.9.9 | Sumer Alhussein |

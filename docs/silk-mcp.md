@@ -78,7 +78,8 @@ it:
 | `silk_model` | Describes the model open in Revit |
 | `silk_session`, `silk_find`, `silk_element` and the other context tools | Read where you are in Revit and what the model holds |
 | `silk_select`, `silk_open_view`, `silk_navigate`, `silk_isolate` | Act at once on what you see: select, open a view, zoom, isolate |
-| `silk_change` | Prepare direct edits of the model, new names for types and families among them, which wait for you in the Silk pane |
+| `silk_change` | Prepare direct edits of the model, new names for types and families and revision clouds among them, which wait for you in the Silk pane |
+| `silk_redlines` | From Silk 2.10.0: read the comments of a marked-up PDF that you attached in the Silk pane, find the sheet, the view and the element each points at, and keep the list of what became of them |
 | `silk_draw` | Prepare filled and masking regions and detail lines in a view, which wait for you in the Silk pane |
 | `silk_annotate`, `silk_note`, `silk_present` | Prepare dimensions, tags, notes and keynotes, presentation drawings and sheets, which wait for you in the Silk pane |
 | `silk_style`, `silk_camera` | Prepare view styles and templates, and cameras, which wait for you in the Silk pane |
@@ -97,8 +98,9 @@ Your AI app cannot change the model on its own: every change waits for you in th
 each change, the AI app's too, as soon as its dry run succeeds, as one undo step. A graph that acts outside the model
 (writing a file, isolating elements in a view) runs only when you approve it.
 
-What Silk tells your AI app (the model summary, and the results of the graphs it previews, such as element names,
-parameter values and IDs) goes to that app and to the service behind it, under their own terms.
+What Silk tells your AI app (the model summary, the comments of a PDF you attached, and the results of the graphs it
+previews, such as element names, parameter values and IDs) goes to that app and to the service behind it, under their
+own terms.
 
 ## More than one Revit open
 
