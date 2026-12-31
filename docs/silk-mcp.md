@@ -114,6 +114,7 @@ Silk's server talks to the Revit that started last. To choose another one, add i
 | *No Revit with Silk is running* | Start Revit (2024 to 2027) with Silk installed and open a project. |
 | *Silk's MCP tools need this computer signed in to osmus.app*, or, up to Silk 2.9.10, *Silk's MCP tools come with osmus.app's Max plan* | Sign in to osmus.app in the Silk pane (*Sign in*, at its top). If Silk is signed in already, go by [osmus.app/pricing](https://osmus.app/pricing) for what an account includes, not by the plan the older message names. Osmus testers: sign Revit in with your test account, then restart Revit. |
 | *Revit did not answer within 5 minutes* | Revit is busy, or waiting in a dialog: answer the dialog, then ask again. |
+| *Revit is still calculating in the background*, from Silk 2.10.1 | Nothing was changed. Revit still works out the colors of a plan, or the flows it shows: ask again in a moment. |
 
 ## Updates
 

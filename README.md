@@ -105,7 +105,7 @@ the [releases page](https://github.com/sumer-alhussein/Osmus-download/releases/l
 in the folder of your download, this prints your file's checksum in the same form (use your file's name):
 
 ```powershell
-'sha256:' + (Get-FileHash .\Osmus-2.10.0-MultiUser.msi).Hash.ToLower()
+'sha256:' + (Get-FileHash .\Osmus-2.10.1-MultiUser.msi).Hash.ToLower()
 ```
 
 The two must be the same. Automatic updates check this for you, and refuse a download that does not match.
@@ -377,6 +377,14 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 [Silk and AI apps (MCP)](docs/silk-mcp.md).
 
 # Changelog
+
+## 2.10.1
+
+- **Revit stays open when [Silk](#using-silk) makes large changes one after another.** While a plan is open that is
+  colored by its rooms, Revit works the colors out again in the background after a change. When Silk's next change came
+  in that moment and was a large one, such as deleting hundreds of elements, Revit 2024 could close, and Revit 2025 to
+  2027 could stop responding for good, and work that was not saved was lost. Now Silk waits until Revit is done, which
+  seldom takes longer than a moment; when it does, the pane says so.
 
 ## 2.10.0
 
@@ -857,6 +865,7 @@ Once Silk is signed in to osmus.app, connect AI apps (Claude, Codex, Cursor, VS 
 
 | Release | Contributors |
 |---|---|
+| 2.10.1 | Sumer Alhussein |
 | 2.10.0 | Sumer Alhussein |
 | 2.9.11 | Sumer Alhussein |
 | 2.9.10 | Sumer Alhussein |
